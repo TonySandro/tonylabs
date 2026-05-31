@@ -1,4 +1,7 @@
+import { Inter } from 'next/font/google';
 import '../globals.css';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 
@@ -17,7 +20,7 @@ export default async function LocaleLayout({
       <head>
         <title>TonyLabs</title>
       </head>
-      <body>
+      <body className={`${inter.variable} font-sans`}>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
     </html>

@@ -1,14 +1,80 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-:root {
-  --foreground-rgb: 240, 240, 240;
-  --background-rgb: 9, 9, 11;
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: radial-gradient(circle at 50% 50%, #18181b 0%, #09090b 100%);
-  min-height: 100vh;
+@layer base {
+  :root {
+    /* Dark Mode First Approach - Zinc/Indigo */
+    --background: #09090b; /* zinc-950 */
+    --foreground: #fafafa; /* zinc-50 */
+
+    --card: #18181b; /* zinc-900 */
+    --card-foreground: #fafafa;
+
+    --primary: #4f46e5; /* indigo-600 */
+    --primary-foreground: #ffffff;
+
+    --secondary: #27272a; /* zinc-800 */
+    --secondary-foreground: #fafafa;
+
+    --muted: #27272a; /* zinc-800 */
+    --muted-foreground: #a1a1aa; /* zinc-400 */
+
+    --accent: #27272a; /* zinc-800 */
+    --accent-foreground: #fafafa;
+
+    --border: #27272a; /* zinc-800 */
+    --input: #27272a; /* zinc-800 */
+    --ring: rgba(79, 70, 229, 0.5); /* indigo-600 with opacity */
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    /* Subtle radial gradient background for premium look */
+    background-image: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Global focus states for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
