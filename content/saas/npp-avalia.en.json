@@ -1,0 +1,20 @@
+{
+  "id": "npp-avalia",
+  "name": "NPPAvalia",
+  "slug": "nppavalia",
+  "shortDescription": "SaaS platform supporting psychopedagogical assessment.",
+  "description": "Advanced platform for psychopedagogues to manage and optimize assessments.",
+  "problem": "Difficulty in managing and generating psychopedagogical assessment reports in a standardized way.",
+  "targetAudience": ["Psychopedagogues", "Psychopedagogy Clinics"],
+  "benefits": ["Automated report generation", "Centralized patient data", "Data security"],
+  "features": [
+    { "title": "Record Management", "description": "Complete anamnesis and progress records." },
+    { "title": "Automated Reports", "description": "Fast generation of standardized reports." }
+  ],
+  "officialUrl": "https://nppavalia.com.br/",
+  "ctaLabel": "Visit Platform",
+  "ctaUrl": "https://nppavalia.com.br/",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": true
+}

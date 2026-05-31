@@ -1,0 +1,42 @@
+[
+  {
+    "id": "home",
+    "label": "Home",
+    "href": "/",
+    "order": 1,
+    "isExternal": false,
+    "isVisible": true
+  },
+  {
+    "id": "about",
+    "label": "About",
+    "href": "/about",
+    "order": 2,
+    "isExternal": false,
+    "isVisible": true
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "href": "/projects",
+    "order": 3,
+    "isExternal": false,
+    "isVisible": true
+  },
+  {
+    "id": "saas",
+    "label": "SaaS",
+    "href": "/saas",
+    "order": 4,
+    "isExternal": false,
+    "isVisible": true
+  },
+  {
+    "id": "contact",
+    "label": "Contact",
+    "href": "/contact",
+    "order": 5,
+    "isExternal": false,
+    "isVisible": true
+  }
+]

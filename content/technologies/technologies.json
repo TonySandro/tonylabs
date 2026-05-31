@@ -1,0 +1,30 @@
+[
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "slug": "nextjs",
+    "category": "framework",
+    "isFeatured": true
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "slug": "typescript",
+    "category": "language",
+    "isFeatured": true
+  },
+  {
+    "id": "tailwindcss",
+    "name": "Tailwind CSS",
+    "slug": "tailwindcss",
+    "category": "ui",
+    "isFeatured": true
+  },
+  {
+    "id": "radixui",
+    "name": "Radix UI",
+    "slug": "radixui",
+    "category": "ui",
+    "isFeatured": true
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "id": "npp-avalia",
+  "name": "NPPAvalia",
+  "slug": "nppavalia",
+  "shortDescription": "Plataforma SaaS para apoio à avaliação psicopedagógica.",
+  "description": "Plataforma avançada para psicopedagogos gerenciarem e otimizarem avaliações.",
+  "problem": "Dificuldade em gerenciar e gerar relatórios de avaliações psicopedagógicas de forma padronizada.",
+  "targetAudience": ["Psicopedagogos", "Clínicas de Psicopedagogia"],
+  "benefits": [
+    "Geração automatizada de relatórios",
+    "Centralização de dados dos pacientes",
+    "Segurança dos dados"
+  ],
+  "features": [
+    {
+      "title": "Gerenciamento de Fichas",
+      "description": "Fichas completas de anamnese e evolução."
+    },
+    { "title": "Relatórios Automatizados", "description": "Geração rápida de laudos padronizados." }
+  ],
+  "officialUrl": "https://nppavalia.com.br/",
+  "ctaLabel": "Conhecer plataforma",
+  "ctaUrl": "https://nppavalia.com.br/",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": true
+}

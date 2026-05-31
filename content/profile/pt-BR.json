@@ -1,0 +1,23 @@
+{
+  "id": "tony-sandro",
+  "name": "Tony Sandro Duarte Anselmo",
+  "displayName": "Tony Sandro",
+  "primaryRole": "Software Engineer",
+  "secondaryRole": "SaaS Builder",
+  "headline": "Engenheiro de Software especializado em arquiteturas escaláveis, IA aplicada e desenvolvimento de plataformas SaaS.",
+  "summary": "Software Engineer com experiência em desenvolvimento de sistemas escaláveis, arquitetura de software, microsserviços e plataformas SaaS.",
+  "bio": "Biografia detalhada de Tony Sandro Anselmo...",
+  "location": "Brasil",
+  "email": "tonysduarte101@gmail.com",
+  "linkedinUrl": "https://www.linkedin.com/in/tony-duarte",
+  "githubUrl": "https://github.com/TonySandro",
+  "specialties": [
+    "Backend",
+    "Arquitetura de Software",
+    "Microsserviços",
+    "DevOps",
+    "Inteligência Artificial Aplicada",
+    "Desenvolvimento SaaS",
+    "Psicopedagogia Digital"
+  ]
+}
