@@ -3,5 +3,17 @@
     "title": "Bem-vindo ao TonyLabs",
     "description": "Projetos e experimentos de alto nível.",
     "subtitle": "Next.js + TypeScript + Radix UI + Tailwind CSS"
+  },
+  "AboutPage": {
+    "title": "Sobre Tony Sandro"
+  },
+  "ProjectsPage": {
+    "title": "Catálogo de Projetos"
+  },
+  "SaaSPage": {
+    "title": "Produtos SaaS"
+  },
+  "ContactPage": {
+    "title": "Entrar em Contato"
   }
 }

@@ -3,5 +3,17 @@
     "title": "Welcome to TonyLabs",
     "description": "Premium projects and experiments.",
     "subtitle": "Next.js + TypeScript + Radix UI + Tailwind CSS"
+  },
+  "AboutPage": {
+    "title": "About Tony Sandro"
+  },
+  "ProjectsPage": {
+    "title": "Projects Catalog"
+  },
+  "SaaSPage": {
+    "title": "SaaS Products"
+  },
+  "ContactPage": {
+    "title": "Contact Me"
   }
 }
