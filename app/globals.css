@@ -9,7 +9,7 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
 
@@ -30,28 +30,27 @@
 
 @layer base {
   :root {
-    /* Dark Mode First Approach - Zinc/Indigo */
-    --background: #09090b; /* zinc-950 */
-    --foreground: #fafafa; /* zinc-50 */
+    --background: #090B10;
+    --foreground: #f8fafc;
 
-    --card: #18181b; /* zinc-900 */
-    --card-foreground: #fafafa;
+    --card: #10151C;
+    --card-foreground: #f8fafc;
 
-    --primary: #4f46e5; /* indigo-600 */
-    --primary-foreground: #ffffff;
+    --primary: #00B4D8;
+    --primary-foreground: #000000;
 
-    --secondary: #27272a; /* zinc-800 */
-    --secondary-foreground: #fafafa;
+    --secondary: #161B22;
+    --secondary-foreground: #ffffff;
 
-    --muted: #27272a; /* zinc-800 */
-    --muted-foreground: #a1a1aa; /* zinc-400 */
+    --muted: #1A202C;
+    --muted-foreground: #9ca3af;
 
-    --accent: #27272a; /* zinc-800 */
-    --accent-foreground: #fafafa;
+    --accent: #161B22;
+    --accent-foreground: #00B4D8;
 
-    --border: #27272a; /* zinc-800 */
-    --input: #27272a; /* zinc-800 */
-    --ring: rgba(79, 70, 229, 0.5); /* indigo-600 with opacity */
+    --border: #1E293B;
+    --input: #1E293B;
+    --ring: rgba(0, 180, 216, 0.5);
 
     --radius: 0.75rem;
   }
@@ -62,17 +61,15 @@
     border-color: var(--border);
     outline-color: var(--ring);
   }
-  
+
   body {
     background-color: var(--background);
     color: var(--foreground);
-    /* Subtle radial gradient background for premium look */
-    background-image: radial-gradient(circle at 50% 0%, #18181b 0%, #09090b 70%);
+    background-image: radial-gradient(circle at top right, #10151c 0%, #090B10 50%);
     background-attachment: fixed;
     min-height: 100vh;
   }
 
-  /* Global focus states for accessibility */
   *:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

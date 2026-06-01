@@ -1,72 +1,108 @@
 import { useTranslations } from 'next-intl';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
-import { Link } from '../../i18n/routing';
-import { ExternalLink } from 'lucide-react';
-import type { SaaSProduct } from '../../lib/content';
+import { ArrowRight } from 'lucide-react';
 
-export function FeaturedSaaSSection({ saasList }: { saasList: SaaSProduct[] }) {
+export function FeaturedSaaSSection() {
   const t = useTranslations('HomePage');
 
-  if (!saasList || saasList.length === 0) return null;
-
   return (
-    <Section padding="lg" className="bg-muted/30">
+    <Section padding="lg" className="border-t border-border/10">
       <Container>
-        <div className="mb-12">
-          <h2 className="text-3xl font-bold tracking-tight">{t('saasTitle')}</h2>
+
+        <div className="mb-16">
+          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-2">02 / PORTFOLIO & SAAS</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">{t('saasTitle')}</h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {saasList.map((saas) => (
-            <Card key={saas.id} className="overflow-hidden flex flex-col">
-              <CardHeader>
-                <div className="flex justify-between items-start gap-4">
-                  <div>
-                    <CardTitle className="text-2xl mb-2">{saas.name}</CardTitle>
-                    <CardDescription className="text-base">{saas.shortDescription}</CardDescription>
-                  </div>
-                  <div className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full whitespace-nowrap">
-                    {saas.status}
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">FLAGSHIP SAAS PRODUCT</span>
+              <span className="px-2 py-0.5 bg-[#00875a]/20 text-[#00875a] text-[10px] font-bold rounded-sm uppercase">LIVE & SCALING</span>
+            </div>
+
+            <h3 className="text-4xl font-bold text-white mb-6">NPP Avalia</h3>
+
+            <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-md">
+              A comprehensive digital platform for psychopedagogical and neuropsychopedagogical assessment. NPP Avalia digitizes complex diagnostic workflows, automates assessment scoring, and generates immediate cognitive reports, helping hundreds of specialists across Brazil scale their clinical operations.
+            </p>
+
+            <div className="flex gap-8 mb-10">
+              <div>
+                <p className="text-2xl font-bold text-white">12,400+</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Assessments Run</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-white">1,500+</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Clinical Users</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-white">99.99%</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Uptime on AWS</p>
+              </div>
+            </div>
+
+            <Button className="w-full sm:w-auto h-12 text-sm px-8">
+              Visit nppavalia.com.br <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+
+          <div className="bg-card border border-border/40 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+            <div className="flex justify-between items-center mb-8 border-b border-border/40 pb-4">
+              <h4 className="text-sm font-bold text-white">NPP Avalia Diagnostic Suite</h4>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#00875a]"></span>
+                <span className="text-[10px] text-muted-foreground">System Online</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-6">
+              <div className="col-span-1 border-r border-border/40 pr-6">
+                <div className="mb-6">
+                  <p className="text-xs font-bold text-white mb-1">Attention Test</p>
+                  <p className="text-[10px] text-primary">Active Battery</p>
                 </div>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <p className="text-sm text-muted-foreground mb-6">
-                  {saas.description}
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-sm font-semibold mb-2">Público-alvo</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {saas.targetAudience.map((audience, i) => (
-                        <span key={i} className="text-xs px-2 py-1 bg-background border border-border rounded-md">
-                          {audience}
-                        </span>
-                      ))}
+                <div>
+                  <p className="text-xs font-bold text-muted-foreground mb-1">Memory Matrix</p>
+                  <p className="text-[10px] text-muted-foreground/50">Completed</p>
+                </div>
+              </div>
+
+              <div className="col-span-2">
+                <p className="text-xs font-bold text-white mb-6">Patient Cognitive Performance Index</p>
+
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-4">
+                    <p className="text-[10px] text-muted-foreground w-12">Visual</p>
+                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
+                      <div className="h-full bg-primary rounded-full w-[84%]"></div>
                     </div>
+                    <p className="text-[10px] text-primary w-6 text-right">84%</p>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <p className="text-[10px] text-muted-foreground w-12">Focus</p>
+                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
+                      <div className="h-full bg-primary rounded-full w-[92%]"></div>
+                    </div>
+                    <p className="text-[10px] text-primary w-6 text-right">92%</p>
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    <p className="text-[10px] text-muted-foreground w-12">Memory</p>
+                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
+                      <div className="h-full bg-primary rounded-full w-[71%]"></div>
+                    </div>
+                    <p className="text-[10px] text-primary w-6 text-right">71%</p>
                   </div>
                 </div>
-              </CardContent>
-              <CardFooter className="pt-6 border-t border-border/50 bg-background/50 flex flex-col sm:flex-row gap-4">
-                <Button asChild className="w-full sm:w-auto">
-                  <a href={saas.officialUrl} target="_blank" rel="noopener noreferrer">
-                    {saas.ctaLabel}
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" className="w-full sm:w-auto">
-                  {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                  <Link href={`/saas/${saas.slug}` as any}>
-                    Ver Detalhes
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
+              </div>
+            </div>
+          </div>
         </div>
+
       </Container>
     </Section>
   );

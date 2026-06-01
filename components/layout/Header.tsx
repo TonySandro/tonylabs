@@ -20,12 +20,11 @@ export function Header() {
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <Container>
         <div className="flex h-16 items-center justify-between">
-          {/* Brand Logo */}
           <Link href="/" className="flex items-center space-x-2">
+            <span className="text-primary font-bold text-xl">&gt;_</span>
             <span className="font-bold text-xl tracking-tight">TONYLABS</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               <Link
@@ -39,15 +38,13 @@ export function Header() {
             ))}
           </nav>
 
-          {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
             <LanguageSwitcher />
-            <Button asChild>
+            <Button asChild variant="outline">
               <Link href="/contato">{t('cta')}</Link>
             </Button>
           </div>
 
-          {/* Mobile Menu */}
           <MobileMenu />
         </div>
       </Container>

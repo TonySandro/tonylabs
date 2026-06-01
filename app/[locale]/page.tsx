@@ -21,7 +21,7 @@ export default async function HomePage({
       <HeroSection profile={profile} />
       <HighlightsSection profile={profile} />
       <FeaturedProjectsSection />
-      <FeaturedSaaSSection saasList={saasList} />
+      <FeaturedSaaSSection />
       <FinalCTASection />
     </>
   );
