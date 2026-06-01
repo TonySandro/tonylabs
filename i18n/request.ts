@@ -5,7 +5,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   const locales = ['en', 'pt'];
   if (!locale || !locales.includes(locale)) {
-    locale = 'en';
+    locale = 'pt';
   }
 
   return {

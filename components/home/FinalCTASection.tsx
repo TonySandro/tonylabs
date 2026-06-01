@@ -1,4 +1,3 @@
-import { useTranslations } from 'next-intl';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
 import { Button } from '../ui/button';
@@ -20,8 +19,6 @@ const GithubIcon = ({ className }: { className?: string }) => (
 );
 
 export function FinalCTASection() {
-  const t = useTranslations('HomePage');
-
   return (
     <Section padding="lg" className="border-t border-border/10 pb-32">
       <Container>

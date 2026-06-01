@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/card';
+import { Card, CardTitle, CardDescription, CardContent } from '../ui/card';
 import { Button } from '../ui/button';
 import { Link } from '../../i18n/routing';
 

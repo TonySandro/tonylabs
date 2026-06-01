@@ -6,7 +6,7 @@
   "secondaryRole": "SaaS Builder",
   "headline": "Software Engineer specializing in scalable architectures, applied AI, and SaaS platform development.",
   "summary": "Software Engineer experienced in building scalable systems, software architecture, microservices, and SaaS platforms.",
-  "bio": "Detailed biography of Tony Sandro Anselmo...",
+  "bio": "Software Engineer highly focused on backend architecture, microservices development, and building high-impact SaaS products. Throughout his career, he has specialized in designing and implementing distributed and resilient systems, working directly with complex data flows, cloud infrastructure (AWS), and automation of continuous integration and delivery pipelines (CI/CD). With solid performance in technologies such as Node.js, TypeScript, and container-oriented ecosystems (Docker and Kubernetes), Tony has a consistent history in evolving critical market platforms and developing new robust digital solutions, combining technical rigor with applied artificial intelligence.",
   "location": "Brazil",
   "email": "tonysduarte101@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/tony-duarte",
@@ -19,5 +19,37 @@
     "Applied Artificial Intelligence",
     "SaaS Development",
     "Digital Psychopedagogy"
+  ],
+  "experiences": [
+    {
+      "company": "TONYLABS",
+      "role": "Lead Software Engineer & SaaS Builder",
+      "period": "2024 - Present",
+      "description": "Development of the SaaS ecosystem (e.g. NPPAvalia) and custom engineering solutions. Focus on scalable architecture, cloud infrastructure automation, high-performance corporate API integrations, and applied generative artificial intelligence.",
+      "technologies": ["TypeScript", "Next.js", "Node.js", "Docker", "AWS", "OpenAI API"]
+    },
+    {
+      "company": "Bankly",
+      "role": "Software Engineer",
+      "period": "2021 - 2023",
+      "description": "Participation in the construction, maintenance, and evolution of critical financial systems using a distributed microservices architecture. Optimization of relational and non-relational databases, implementation of new features in payment APIs, and compliance with security standards.",
+      "technologies": ["Node.js", "TypeScript", "C#", "Docker", "AWS", "PostgreSQL", "MongoDB", "Jest"]
+    },
+    {
+      "company": "TI Connect",
+      "role": "Software Engineer / Full Stack Developer",
+      "period": "2019 - 2021",
+      "description": "End-to-end development of web solutions and integration with legacy systems. Creation of administrative panels, complex analytical reports, and automation of internal operational tasks.",
+      "technologies": ["JavaScript", "Node.js", "React", "MySQL", "Docker", "AWS S3", "Git"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University Center",
+      "degree": "Bachelor's Degree",
+      "fieldOfStudy": "Information Systems",
+      "period": "Completed",
+      "description": "Technical education focused on systems analysis and design, database management, requirements engineering, high-performance algorithms, and technology project management."
+    }
   ]
 }

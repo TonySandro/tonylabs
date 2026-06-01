@@ -5,6 +5,7 @@ import { Container } from '../ui/container';
 import { Section } from '../ui/section';
 import type { Profile } from '../../lib/content';
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 
 export function HeroSection({ profile }: { profile: Profile | null }) {
   const t = useTranslations('HomePage');
@@ -41,9 +42,12 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
 
         <div className="hidden lg:flex justify-center items-center">
           <div className="w-[400px] h-[400px] rounded-full overflow-hidden border border-primary/20 relative shadow-2xl group hover:border-primary/50 transition-all duration-500">
-            <img
-              src="/avatar.jpg"
-              alt={profile.displayName}
+            <Image 
+              src="/avatar.jpg" 
+              alt={profile.displayName} 
+              width={400}
+              height={400}
+              priority
               className="w-full h-full object-cover grayscale contrast-[1.10] hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 hover:scale-100"
             />
           </div>

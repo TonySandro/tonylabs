@@ -1,4 +1,4 @@
-import { getProfile, getFeaturedSaaS } from '../../lib/content';
+import { getProfile } from '../../lib/content';
 import { HeroSection } from '../../components/home/HeroSection';
 import { HighlightsSection } from '../../components/home/HighlightsSection';
 import { FeaturedProjectsSection } from '../../components/home/FeaturedProjectsSection';
@@ -14,7 +14,6 @@ export default async function HomePage({
   
   // Fetch data
   const profile = await getProfile(locale);
-  const saasList = await getFeaturedSaaS(locale);
 
   return (
     <>

@@ -6,7 +6,7 @@
   "secondaryRole": "SaaS Builder",
   "headline": "Engenheiro de Software especializado em arquiteturas escaláveis, IA aplicada e desenvolvimento de plataformas SaaS.",
   "summary": "Software Engineer com experiência em desenvolvimento de sistemas escaláveis, arquitetura de software, microsserviços e plataformas SaaS.",
-  "bio": "Biografia detalhada de Tony Sandro Anselmo...",
+  "bio": "Engenheiro de Software altamente focado em arquitetura backend, desenvolvimento de microsserviços e construção de produtos SaaS de alto impacto. Ao longo de sua carreira, especializou-se em projetar e implementar sistemas distribuídos e resilientes, trabalhando diretamente com fluxos complexos de dados, infraestrutura em nuvem (AWS) e automação de pipelines de integração e entrega contínua (CI/CD). Com sólida atuação em tecnologias como Node.js, TypeScript e ecossistemas orientados a contêineres (Docker e Kubernetes), Tony possui um histórico consistente na evolução de plataformas críticas de mercado e no desenvolvimento de novas soluções digitais robustas, combinando rigor técnico com inteligência artificial aplicada.",
   "location": "Brasil",
   "email": "tonysduarte101@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/tony-duarte",
@@ -19,5 +19,37 @@
     "Inteligência Artificial Aplicada",
     "Desenvolvimento SaaS",
     "Psicopedagogia Digital"
+  ],
+  "experiences": [
+    {
+      "company": "TONYLABS",
+      "role": "Lead Software Engineer & SaaS Builder",
+      "period": "2024 - Presente",
+      "description": "Desenvolvimento do ecossistema de SaaS (ex: NPPAvalia) e soluções de engenharia sob medida. Foco em arquitetura escalável, automação de infraestrutura em nuvem, integrações de APIs corporativas de alta performance e uso aplicado de inteligência artificial generativa.",
+      "technologies": ["TypeScript", "Next.js", "Node.js", "Docker", "AWS", "OpenAI API"]
+    },
+    {
+      "company": "Bankly",
+      "role": "Software Engineer",
+      "period": "2021 - 2023",
+      "description": "Participação na construção, sustentação e evolução de sistemas financeiros críticos utilizando arquitetura distribuída de microsserviços. Otimização de bancos de dados relacionais e não-relacionais, implementação de novas features em APIs de pagamento e garantia de conformidade com padrões de segurança.",
+      "technologies": ["Node.js", "TypeScript", "C#", "Docker", "AWS", "PostgreSQL", "MongoDB", "Jest"]
+    },
+    {
+      "company": "TI Connect",
+      "role": "Software Engineer / Full Stack Developer",
+      "period": "2019 - 2021",
+      "description": "Desenvolvimento ponta a ponta de soluções web e integração com sistemas legados. Criação de painéis administrativos, relatórios analíticos complexos e automação de tarefas operacionais internas.",
+      "technologies": ["JavaScript", "Node.js", "React", "MySQL", "Docker", "AWS S3", "Git"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Centro Universitário",
+      "degree": "Bacharelado",
+      "fieldOfStudy": "Sistemas de Informação",
+      "period": "Concluído",
+      "description": "Formação técnica voltada à análise e projeto de sistemas, gerenciamento de banco de dados, engenharia de requisitos, algoritmos de alta performance e gerência de projetos de tecnologia."
+    }
   ]
 }

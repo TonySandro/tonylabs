@@ -1,0 +1,26 @@
+{
+  "id": "nexus-api-gateway",
+  "title": "Nexus API Gateway",
+  "slug": "nexus-api-gateway",
+  "shortDescription": "High-performance API gateway engineered in Go and Node.js for route unification and request security.",
+  "description": "Nexus API Gateway is a robust edge infrastructure solution designed to unify internal services, centralize authentication, and ensure resilience. Engineered with a focus on high throughput, it manages critical traffic flows, serving as the first line of defense and orchestration for microservices.",
+  "problem": "The rapid growth of internal microservices led to redundancy in authentication logic, lack of visibility into rate limits per client, and unwanted routing latencies on external calls.",
+  "solution": "Developed a custom Gateway in Go, utilizing Redis as a distributed in-memory cache. We centralized JWT token verification, implemented distributed rate-limiting algorithms (Token Bucket), and added native support for distributed tracing.",
+  "architecture": "Stateless architecture optimized for CPU concurrency in Go, with policy caching in Redis and asynchronous logging via optimized ring buffers to prevent I/O bottlenecks.",
+  "technologies": ["Go", "Redis", "Docker", "AWS", "Prometheus"],
+  "categories": ["Backend", "Infrastructure"],
+  "challenges": [
+    "Synchronizing request limits in real-time across concurrent instances without introducing network latency overhead.",
+    "Efficiently processing massive HTTP payloads under heavy load spike scenarios."
+  ],
+  "results": [
+    "Sustained over 50 million daily requests without service degradation.",
+    "Maintained average internal processing latency below 5ms.",
+    "Achieved a 30% reduction in backend microservices resource consumption through centralized authentication."
+  ],
+  "repositoryUrl": "https://github.com/TonySandro/nexus-api-gateway",
+  "demoUrl": null,
+  "status": "Stable",
+  "isFeatured": true,
+  "locale": "en"
+}

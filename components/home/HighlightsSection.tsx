@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Card, CardHeader, CardTitle, CardDescription } from '../ui/card';
+import { Card, CardTitle, CardDescription } from '../ui/card';
 import { Server, Layers, Combine, Cloud, BrainCircuit, Rocket } from 'lucide-react';
 import type { Profile } from '../../lib/content';
 

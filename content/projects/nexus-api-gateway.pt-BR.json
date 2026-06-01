@@ -1,0 +1,26 @@
+{
+  "id": "nexus-api-gateway",
+  "title": "Nexus API Gateway",
+  "slug": "nexus-api-gateway",
+  "shortDescription": "Gateway de API de alta performance desenvolvido em Go e Node.js para unificação de rotas e segurança.",
+  "description": "O Nexus API Gateway é uma solução robusta de infraestrutura de borda projetada para unificar serviços, autenticar requisições de forma centralizada e garantir resiliência. Desenvolvido com foco em alto rendimento, ele gerencia fluxos críticos de tráfego, servindo como a primeira linha de defesa e orquestração de microsserviços.",
+  "problem": "O crescimento acelerado de microsserviços internos gerou redundância em lógicas de autenticação, falta de visibilidade sobre limites de requisições por cliente e latência indesejada no roteamento de chamadas externas.",
+  "solution": "Desenvolvimento de um Gateway customizado em Go, utilizando Redis como cache distribuído em memória. Centralizamos a verificação de tokens JWT, implementamos algoritmos distribuídos de limitadores de taxa (Token Bucket) e adicionamos suporte nativo a tracing distribuído.",
+  "architecture": "Arquitetura stateless otimizada para concorrência de CPU em Go, com cache de políticas de acesso no Redis e logs assíncronos via buffers otimizados para evitar gargalos de I/O.",
+  "technologies": ["Go", "Redis", "Docker", "AWS", "Prometheus"],
+  "categories": ["Backend", "Infraestrutura"],
+  "challenges": [
+    "Sincronização de limites de requisições em tempo real entre instâncias concorrentes sem adicionar sobrecarga na latência de rede.",
+    "Processamento eficiente de payloads HTTP gigantescos sob cenários de pico de carga."
+  ],
+  "results": [
+    "Sustentou mais de 50 milhões de requisições diárias sem degradação de serviço.",
+    "Latência média de processamento interno mantida abaixo de 5ms.",
+    "Redução de 30% no consumo de recursos dos servidores de microsserviços backend através da centralização da autenticação."
+  ],
+  "repositoryUrl": "https://github.com/TonySandro/nexus-api-gateway",
+  "demoUrl": null,
+  "status": "Estável",
+  "isFeatured": true,
+  "locale": "pt-BR"
+}
