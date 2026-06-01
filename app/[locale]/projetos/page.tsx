@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getProjects } from '../../../lib/content';
 import { Container } from '../../../components/ui/container';
@@ -5,6 +6,40 @@ import { Section } from '../../../components/ui/section';
 import { Button } from '../../../components/ui/button';
 import { Link } from '../../../i18n/routing';
 import { ProjectsGrid } from '../../../components/projects/ProjectsGrid';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isPt = locale === 'pt';
+
+  const title = isPt ? 'Projetos de Engenharia' : 'Engineering Projects';
+  const description = isPt
+    ? 'Exploração de desafios reais de engenharia de software, desenvolvimento de infraestrutura e arquitetura de sistemas distribuídos.'
+    : 'Exploration of real-world software engineering challenges, infrastructure development, and distributed systems architecture.';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/projetos`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/projetos`,
+        'en': `${BASE_URL}/en/projetos`,
+      },
+    },
+    openGraph: {
+      title: `${title} | Tony Sandro`,
+      description,
+      url: `${BASE_URL}/${locale}/projetos`,
+    },
+  };
+}
+
 
 export default async function ProjectsPage({
   params,

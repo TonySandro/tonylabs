@@ -1,9 +1,44 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getProfile } from '../../../lib/content';
 import { Container } from '../../../components/ui/container';
 import { Section } from '../../../components/ui/section';
 import { ContactForm } from '../../../components/contact/ContactForm';
 import { Mail, MapPin, ExternalLink } from 'lucide-react';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isPt = locale === 'pt';
+
+  const title = isPt ? 'Entrar em Contato' : 'Contact Me';
+  const description = isPt
+    ? 'Vamos construir algo incrível juntos. Preencha o formulário ou utilize os canais diretos de conexão com Tony Sandro.'
+    : "Let's build something amazing together. Fill out the form or connect directly with Tony Sandro.";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/contato`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/contato`,
+        'en': `${BASE_URL}/en/contato`,
+      },
+    },
+    openGraph: {
+      title: `${title} | Tony Sandro`,
+      description,
+      url: `${BASE_URL}/${locale}/contato`,
+    },
+  };
+}
+
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -32,7 +67,6 @@ export default async function ContactPage({
 
   return (
     <main className="min-h-screen text-white bg-background pt-20">
-      {/* Header Section */}
       <Section padding="lg" className="border-b border-border/10 pb-12">
         <Container className="max-w-4xl text-center">
           <span className="text-primary text-xs font-bold tracking-widest uppercase mb-3 block animate-pulse">
@@ -47,12 +81,10 @@ export default async function ContactPage({
         </Container>
       </Section>
 
-      {/* Main Content: Info & Form Grid */}
       <Section padding="lg" className="pb-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            
-            {/* Column 1: Info & Links */}
+
             <div className="flex flex-col gap-8">
               <div>
                 <h2 className="text-2xl font-bold text-white mb-4 tracking-tight">
@@ -144,7 +176,6 @@ export default async function ContactPage({
               </div>
             </div>
 
-            {/* Column 2: Form */}
             <div>
               <ContactForm />
             </div>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getProfile } from '../../../lib/content';
 import { Container } from '../../../components/ui/container';
@@ -13,6 +14,42 @@ import {
   Calendar,
   ArrowUpRight
 } from 'lucide-react';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const profile = await getProfile(locale);
+  const isPt = locale === 'pt';
+
+  const title = isPt ? 'Sobre Tony Sandro' : 'About Tony Sandro';
+  const description = profile?.headline ??
+    (isPt
+      ? 'Engenheiro de Software e SaaS Builder com foco em arquiteturas escaláveis e produtos de alto impacto.'
+      : 'Software Engineer and SaaS Builder focused on scalable architectures and high-impact products.');
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/sobre`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/sobre`,
+        'en': `${BASE_URL}/en/sobre`,
+      },
+    },
+    openGraph: {
+      title: `${title} | Tony Sandro`,
+      description,
+      url: `${BASE_URL}/${locale}/sobre`,
+    },
+  };
+}
+
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>

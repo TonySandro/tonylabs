@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getSaaSProductBySlug, getSaaSProducts } from '../../../../lib/content';
 import { Container } from '../../../../components/ui/container';
@@ -5,6 +6,37 @@ import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
 import { Link } from '../../../../i18n/routing';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldAlert, Sparkles, Target, Zap } from 'lucide-react';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const product = await getSaaSProductBySlug(slug, locale);
+
+  if (!product) return {};
+
+  return {
+    title: product.name,
+    description: product.shortDescription,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/saas/${slug}`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/saas/${slug}`,
+        'en': `${BASE_URL}/en/saas/${slug}`,
+      },
+    },
+    openGraph: {
+      title: `${product.name} | Tony Sandro`,
+      description: product.shortDescription,
+      url: `${BASE_URL}/${locale}/saas/${slug}`,
+    },
+  };
+}
+
 
 export async function generateStaticParams() {
   const locales = ['en', 'pt'];

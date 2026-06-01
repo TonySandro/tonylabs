@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getProjectBySlug, getProjects } from '../../../../lib/content';
 import { Container } from '../../../../components/ui/container';
@@ -5,6 +6,38 @@ import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
 import { Link } from '../../../../i18n/routing';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const project = await getProjectBySlug(slug, locale);
+
+  if (!project) return {};
+
+  return {
+    title: project.title,
+    description: project.shortDescription,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/projetos/${slug}`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/projetos/${slug}`,
+        'en': `${BASE_URL}/en/projetos/${slug}`,
+      },
+    },
+    openGraph: {
+      title: `${project.title} | Tony Sandro`,
+      description: project.shortDescription,
+      url: `${BASE_URL}/${locale}/projetos/${slug}`,
+    },
+    keywords: project.technologies,
+  };
+}
+
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>

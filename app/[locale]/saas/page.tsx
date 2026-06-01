@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getSaaSProducts } from '../../../lib/content';
 import { Container } from '../../../components/ui/container';
@@ -6,6 +7,40 @@ import { Button } from '../../../components/ui/button';
 import { Card, CardContent, CardDescription, CardTitle } from '../../../components/ui/card';
 import { Link } from '../../../i18n/routing';
 import { ArrowRight, Globe, Sparkles, Zap } from 'lucide-react';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isPt = locale === 'pt';
+
+  const title = isPt ? 'Produtos SaaS' : 'SaaS Products';
+  const description = isPt
+    ? 'Soluções de software prontas para uso, desenvolvidas para resolver problemas reais de negócios e otimizar processos.'
+    : 'Ready-to-use software solutions, developed to solve real business problems and optimize workflows.';
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${BASE_URL}/${locale}/saas`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt/saas`,
+        'en': `${BASE_URL}/en/saas`,
+      },
+    },
+    openGraph: {
+      title: `${title} | Tony Sandro`,
+      description,
+      url: `${BASE_URL}/${locale}/saas`,
+    },
+  };
+}
+
 
 export default async function SaaSPage({
   params,
