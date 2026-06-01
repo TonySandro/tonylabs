@@ -1,8 +1,14 @@
 {
   "HomePage": {
-    "title": "Welcome to TonyLabs",
-    "description": "Premium projects and experiments.",
-    "subtitle": "Next.js + TypeScript + Radix UI + Tailwind CSS"
+    "heroPrimaryCta": "Explore My Projects",
+    "heroSecondaryCta": "Explore My SaaS",
+    "highlightsTitle": "Professional Highlights",
+    "projectsTitle": "Featured Projects",
+    "projectsEmpty": "Coming soon",
+    "saasTitle": "Featured SaaS",
+    "finalCtaTitle": "Ready to bring your ideas to life?",
+    "finalCtaDescription": "Let's work together to build something amazing.",
+    "finalCtaButton": "Get in Touch"
   },
   "AboutPage": {
     "title": "About Tony Sandro"
@@ -15,5 +21,22 @@
   },
   "ContactPage": {
     "title": "Contact Me"
+  },
+  "Navigation": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "saas": "SaaS",
+    "contact": "Contact",
+    "cta": "Get in Touch"
+  },
+  "Footer": {
+    "description": "Building scalable software, SaaS products and AI-powered solutions.",
+    "links": "Quick Links",
+    "professional": "Professional",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "rights": "All rights reserved."
   }
 }
