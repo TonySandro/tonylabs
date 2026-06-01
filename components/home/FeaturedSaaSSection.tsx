@@ -16,7 +16,7 @@ export function FeaturedSaaSSection() {
           <h2 className="text-3xl font-bold tracking-tight text-white mb-2">{t('saasTitle')}</h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <div className="flex items-center gap-4 mb-6">
               <span className="text-[10px] text-muted-foreground uppercase tracking-widest">FLAGSHIP SAAS PRODUCT</span>
@@ -44,8 +44,10 @@ export function FeaturedSaaSSection() {
               </div>
             </div>
 
-            <Button className="w-full sm:w-auto h-12 text-sm px-8">
-              Visit nppavalia.com.br <ArrowRight className="ml-2 w-4 h-4" />
+            <Button asChild className="w-full sm:w-auto h-12 text-sm px-8">
+              <a href="https://nppavalia.com.br/" target="_blank" rel="noopener noreferrer">
+                Visit nppavalia.com.br <ArrowRight className="ml-2 w-4 h-4" />
+              </a>
             </Button>
           </div>
 

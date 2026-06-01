@@ -1,7 +1,9 @@
+import { useTranslations } from 'next-intl';
+import { Link } from '../../i18n/routing';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
 import { Button } from '../ui/button';
-import { Mail, Send } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -19,71 +21,71 @@ const GithubIcon = ({ className }: { className?: string }) => (
 );
 
 export function FinalCTASection() {
-  return (
-    <Section padding="lg" className="border-t border-border/10 pb-32">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          
-          <div className="flex flex-col">
-            <p className="text-primary text-xs font-bold tracking-widest uppercase mb-2">03 / INQUIRIES</p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-6">
-              Let's Build Something Exceptional
-            </h2>
-            <p className="text-muted-foreground text-lg mb-10 leading-relaxed max-w-md">
-              Whether you have a complex distributed systems challenge, a SaaS scaling bottleneck, or require senior-level architecture and DevOps consulting, feel free to reach out. I typically respond to professional inquiries within 24 hours.
-            </p>
+  const t = useTranslations('HomePage');
 
-            <div className="mt-4">
-              <p className="text-xs text-muted-foreground uppercase tracking-widest font-bold mb-6">DIRECT CONNECTIVITY</p>
-              <div className="flex flex-col gap-4">
-                <a href="#" className="flex items-center text-sm text-muted-foreground hover:text-white transition-colors">
-                  <LinkedinIcon className="w-4 h-4 mr-3 text-primary" />
-                  linkedin.com/in/tonysandro
-                </a>
-                <a href="#" className="flex items-center text-sm text-muted-foreground hover:text-white transition-colors">
-                  <GithubIcon className="w-4 h-4 mr-3 text-primary" />
-                  github.com/tonysandro
-                </a>
-                <a href="#" className="flex items-center text-sm text-muted-foreground hover:text-white transition-colors">
-                  <Mail className="w-4 h-4 mr-3 text-primary" />
-                  tony@tonylabs.com
-                </a>
+  return (
+    <Section padding="lg" className="border-t border-border/10 pb-24">
+      <Container className="max-w-5xl">
+        <div className="bg-gradient-to-br from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-14 shadow-2xl relative overflow-hidden">
+
+          {/* Decorative glow */}
+          <div className="absolute -top-16 -right-16 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+
+          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-4">
+            03 / INQUIRIES
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+                {t('finalCtaTitle')}
+              </h2>
+              <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-md">
+                {t('finalCtaDescription')}
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Button asChild size="lg" className="w-full sm:w-auto shadow-lg shadow-primary/20">
+                  <Link href="/contato">
+                    {t('finalCtaButton')} <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
               </div>
             </div>
-          </div>
 
-          <div className="bg-card border border-border/20 rounded-2xl p-8 shadow-2xl">
-            <form className="flex flex-col gap-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-widest text-muted-foreground">YOUR NAME</label>
-                  <input type="text" className="bg-background border border-border/50 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="Tony Sandro" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-widest text-muted-foreground">EMAIL ADDRESS</label>
-                  <input type="email" className="bg-background border border-border/50 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="tony@tonylabs.com" />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-widest text-muted-foreground">COMPANY (OPTIONAL)</label>
-                  <input type="text" className="bg-background border border-border/50 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="TONYLABS" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-widest text-muted-foreground">SUBJECT</label>
-                  <input type="text" className="bg-background border border-border/50 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary transition-colors" placeholder="Distributed Systems Architecture" />
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-widest text-muted-foreground">PROJECT BRIEF / MESSAGE</label>
-                <textarea rows={4} className="bg-background border border-border/50 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Describe your architectural challenges or scaling needs..."></textarea>
-              </div>
-              <Button type="button" className="w-full h-12 text-sm mt-2">
-                Send Inquiry <Send className="ml-2 w-4 h-4" />
-              </Button>
-            </form>
+            <div className="flex flex-col gap-4 text-sm text-muted-foreground">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">
+                DIRECT CONNECTIVITY
+              </p>
+              <a
+                href="https://www.linkedin.com/in/tony-duarte"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:text-white transition-colors group"
+              >
+                <LinkedinIcon className="w-4 h-4 text-primary shrink-0" />
+                linkedin.com/in/tony-duarte
+              </a>
+              <a
+                href="https://github.com/TonySandro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:text-white transition-colors group"
+              >
+                <GithubIcon className="w-4 h-4 text-primary shrink-0" />
+                github.com/TonySandro
+              </a>
+              <a
+                href="mailto:tonysduarte101@gmail.com"
+                className="flex items-center gap-3 hover:text-white transition-colors group"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-primary shrink-0">
+                  <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                tonysduarte101@gmail.com
+              </a>
+            </div>
           </div>
-
         </div>
       </Container>
     </Section>

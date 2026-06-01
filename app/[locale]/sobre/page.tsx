@@ -121,20 +121,20 @@ export default async function AboutPage({
                 {profile.name}
               </h1>
 
-              <div className="flex flex-wrap gap-y-3 gap-x-6 text-sm text-muted-foreground mb-8">
+              <div className="flex flex-wrap gap-y-2 gap-x-4 text-sm text-muted-foreground mb-8">
                 {profile.location && (
-                  <div className="flex items-center">
-                    <MapPin className="w-4 h-4 mr-2 text-primary/70" />
-                    {profile.location}
+                  <div className="flex items-center min-w-0">
+                    <MapPin className="w-4 h-4 mr-2 text-primary/70 shrink-0" />
+                    <span className="truncate">{profile.location}</span>
                   </div>
                 )}
-                <div className="flex items-center">
-                  <Mail className="w-4 h-4 mr-2 text-primary/70" />
-                  {profile.email}
+                <div className="flex items-center min-w-0">
+                  <Mail className="w-4 h-4 mr-2 text-primary/70 shrink-0" />
+                  <span className="truncate text-xs sm:text-sm">{profile.email}</span>
                 </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
@@ -154,8 +154,8 @@ export default async function AboutPage({
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <div className="w-[260px] h-[260px] md:w-[280px] md:h-[280px] rounded-full overflow-hidden border border-primary/20 shadow-2xl relative group hover:border-primary/50 transition-all duration-500">
+            <div className="flex justify-center lg:justify-end mt-6 lg:mt-0">
+              <div className="w-[200px] h-[200px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full overflow-hidden border border-primary/20 shadow-2xl relative group hover:border-primary/50 transition-all duration-500">
                 <Image
                   src="/avatar.jpg"
                   alt={profile.displayName}

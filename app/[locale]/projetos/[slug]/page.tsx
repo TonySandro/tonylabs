@@ -202,7 +202,7 @@ export default async function ProjectDetailPage({
             <div className="flex flex-col gap-8">
 
               {/* Meta Card Box */}
-              <div className="bg-card border border-border/20 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+              <div className="bg-card border border-border/20 rounded-2xl p-6 shadow-xl relative overflow-hidden lg:sticky lg:top-24">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-bl-full pointer-events-none" />
 
                 <h3 className="text-sm font-bold text-white tracking-wider uppercase mb-6 pb-2 border-b border-border/20">
