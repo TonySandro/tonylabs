@@ -5,24 +5,24 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-45 active:translate-y-px",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80 font-bold",
+        default: "bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(94,234,212,0.12)] hover:bg-[#7cf2df] hover:shadow-[0_14px_36px_rgba(94,234,212,0.2)]",
         destructive:
           "bg-red-500 text-white hover:bg-red-500/90",
         outline:
-          "border border-primary text-white bg-transparent hover:bg-primary/10",
+          "border border-border bg-white/[0.025] text-foreground hover:border-primary/45 hover:bg-primary/[0.07] hover:text-primary",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-11 px-6 py-2 rounded-lg",
+        default: "h-11 px-5 py-2",
         sm: "h-9 rounded-md px-3",
-        lg: "h-12 rounded-xl px-8 text-base",
+        lg: "h-12 px-7 text-sm",
         icon: "h-10 w-10",
       },
     },

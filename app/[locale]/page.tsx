@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getProfile } from '../../lib/content';
+import { getFeaturedSaaS, getProfile, getProjects } from '../../lib/content';
 import { HeroSection } from '../../components/home/HeroSection';
 import { HighlightsSection } from '../../components/home/HighlightsSection';
 import { FeaturedProjectsSection } from '../../components/home/FeaturedProjectsSection';
@@ -40,15 +40,18 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   
-  // Fetch data
-  const profile = await getProfile(locale);
+  const [profile, projects, featuredSaaS] = await Promise.all([
+    getProfile(locale),
+    getProjects(locale),
+    getFeaturedSaaS(locale),
+  ]);
 
   return (
     <>
       <HeroSection profile={profile} />
       <HighlightsSection profile={profile} />
-      <FeaturedProjectsSection />
-      <FeaturedSaaSSection />
+      <FeaturedProjectsSection projects={projects.filter((project) => project.isFeatured)} />
+      <FeaturedSaaSSection product={featuredSaaS[0] ?? null} />
       <FinalCTASection />
     </>
   );

@@ -85,10 +85,11 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <main className="min-h-screen text-white bg-background pt-20">
+    <main className="min-h-screen text-white">
 
-      <Section padding="sm" className="border-b border-border/10 pb-8 bg-card/10">
-        <Container>
+      <Section padding="default" className="relative overflow-hidden border-b border-white/[0.06] bg-white/[0.012]">
+        <div className="grid-surface absolute inset-0 opacity-50" aria-hidden="true" />
+        <Container className="relative">
 
           <Link
             href="/projetos"
@@ -112,7 +113,7 @@ export default async function ProjectDetailPage({
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+          <h1 className="text-balance mb-5 text-4xl font-extrabold tracking-[-0.045em] text-white md:text-6xl">
             {project.title}
           </h1>
 
@@ -130,7 +131,7 @@ export default async function ProjectDetailPage({
             <div className="lg:col-span-2 flex flex-col gap-10">
 
               <div>
-                <p className="text-muted-foreground text-md leading-relaxed text-justify font-light">
+                <p className="text-pretty text-base leading-8 text-muted-foreground">
                   {project.description}
                 </p>
               </div>
@@ -158,7 +159,7 @@ export default async function ProjectDetailPage({
                   <h2 className="text-lg font-bold text-primary uppercase tracking-wider mb-4">
                     {t('architectureTitle')}
                   </h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed text-justify font-light">
+                  <p className="text-pretty text-sm leading-7 text-muted-foreground">
                     {project.architecture}
                   </p>
                 </div>
@@ -266,9 +267,9 @@ export default async function ProjectDetailPage({
       </Section>
 
       {/* Bottom CTA Section */}
-      <Section padding="lg" className="bg-card/20 border-t border-border/10">
+      <Section padding="lg" className="border-t border-white/[0.06] bg-white/[0.015]">
         <Container className="max-w-4xl">
-          <div className="bg-gradient-to-r from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+          <div className="glass-panel relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[1.5rem] border border-primary/20 p-8 md:flex-row md:p-12">
 
             <div className="flex-1 text-center md:text-left z-10">
               <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">

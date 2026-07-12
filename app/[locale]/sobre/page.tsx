@@ -107,21 +107,22 @@ export default async function AboutPage({
   ];
 
   return (
-    <main className="min-h-screen text-white bg-background">
+    <main className="min-h-screen text-white">
 
-      <Section padding="lg" className="border-b border-border/10 pt-20">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+      <Section padding="lg" className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="grid-surface absolute inset-0 opacity-60" aria-hidden="true" />
+        <Container className="relative">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
 
-            <div className="lg:col-span-2 flex flex-col items-start">
-              <span className="text-primary text-xs font-bold tracking-widest uppercase mb-3">
+            <div className="flex flex-col items-start">
+              <span className="eyebrow mb-5">
                 {profile.primaryRole.toUpperCase()} // {profile.secondaryRole.toUpperCase()}
               </span>
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-primary/80">
+              <h1 className="text-balance text-4xl font-extrabold tracking-[-0.045em] text-white md:text-6xl">
                 {profile.name}
               </h1>
 
-              <div className="flex flex-wrap gap-y-2 gap-x-4 text-sm text-muted-foreground mb-8">
+              <div className="mb-8 mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
                 {profile.location && (
                   <div className="flex items-center min-w-0">
                     <MapPin className="w-4 h-4 mr-2 text-primary/70 shrink-0" />
@@ -155,14 +156,14 @@ export default async function AboutPage({
             </div>
 
             <div className="flex justify-center lg:justify-end mt-6 lg:mt-0">
-              <div className="w-[200px] h-[200px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full overflow-hidden border border-primary/20 shadow-2xl relative group hover:border-primary/50 transition-all duration-500">
+              <div className="glass-panel group relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-[1.75rem] border border-white/[0.1] p-2 transition-all duration-500 hover:border-primary/40">
                 <Image
                   src="/avatar.jpg"
                   alt={profile.displayName}
                   width={280}
                   height={280}
                   priority
-                  className="w-full h-full object-cover grayscale contrast-[1.10] hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 hover:scale-100"
+                  className="h-full w-full rounded-[1.25rem] object-cover object-top grayscale-[0.15] transition-all duration-700 ease-in-out group-hover:grayscale-0"
                 />
               </div>
             </div>
@@ -171,16 +172,16 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="border-b border-border/10">
+      <Section padding="lg" className="border-b border-white/[0.06]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div>
-              <h2 className="text-xl font-bold uppercase tracking-wider text-primary border-l-2 border-primary pl-4">
+              <h2 className="text-3xl font-bold tracking-[-0.035em] text-white">
                 {t('trajectoryTitle')}
               </h2>
             </div>
             <div className="lg:col-span-2">
-              <p className="text-muted-foreground text-lg leading-relaxed font-light text-justify">
+              <p className="text-pretty text-base leading-8 text-muted-foreground sm:text-lg">
                 {profile.bio}
               </p>
             </div>
@@ -188,9 +189,9 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="border-b border-border/10 bg-card/20">
+      <Section padding="lg" className="border-b border-white/[0.06] bg-white/[0.015]">
         <Container>
-          <h2 className="text-2xl font-bold text-white mb-10 text-center uppercase tracking-widest text-primary/95">
+          <h2 className="mb-10 text-3xl font-bold tracking-[-0.035em] text-white">
             {t('specialtiesTitle')}
           </h2>
 
@@ -213,9 +214,9 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="border-b border-border/10">
+      <Section padding="lg" className="border-b border-white/[0.06]">
         <Container>
-          <h2 className="text-2xl font-bold text-white mb-12 text-center uppercase tracking-widest text-primary/95">
+          <h2 className="mb-10 text-3xl font-bold tracking-[-0.035em] text-white">
             {t('techStackTitle')}
           </h2>
 
@@ -241,9 +242,9 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="border-b border-border/10 bg-card/20">
+      <Section padding="lg" className="border-b border-white/[0.06] bg-white/[0.015]">
         <Container>
-          <h2 className="text-2xl font-bold text-white mb-16 text-center uppercase tracking-widest text-primary/95">
+          <h2 className="mb-14 text-3xl font-bold tracking-[-0.035em] text-white">
             {t('experienceTitle')}
           </h2>
 
@@ -268,7 +269,7 @@ export default async function AboutPage({
                   </div>
                 </div>
 
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4 text-justify font-light">
+                <p className="text-pretty mb-4 text-sm leading-7 text-muted-foreground">
                   {exp.description}
                 </p>
 
@@ -288,9 +289,9 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="border-b border-border/10">
+      <Section padding="lg" className="border-b border-white/[0.06]">
         <Container>
-          <h2 className="text-2xl font-bold text-white mb-12 text-center uppercase tracking-widest text-primary/95">
+          <h2 className="mb-10 text-3xl font-bold tracking-[-0.035em] text-white">
             {t('educationTitle')}
           </h2>
 
@@ -325,9 +326,9 @@ export default async function AboutPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="bg-card/30">
+      <Section padding="lg" className="bg-white/[0.015]">
         <Container className="max-w-4xl">
-          <div className="bg-gradient-to-r from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+          <div className="glass-panel relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[1.5rem] border border-primary/20 p-8 md:flex-row md:p-12">
 
             <div className="flex-1 text-center md:text-left z-10">
               <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">

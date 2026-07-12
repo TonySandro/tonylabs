@@ -81,9 +81,9 @@ export function ContactForm() {
   };
 
   return (
-    <Card className="bg-card border-border/20 shadow-2xl relative overflow-hidden">
+    <Card className="glass-panel relative overflow-hidden border-border/70">
       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full pointer-events-none" />
-      <CardContent className="pt-8">
+      <CardContent className="p-6 pt-7 sm:p-8 sm:pt-8">
         <h2 className="text-2xl font-bold text-white mb-6 tracking-tight">
           {t('formTitle')}
         </h2>
@@ -104,7 +104,7 @@ export function ContactForm() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="name" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <label htmlFor="name" className="text-xs font-semibold text-foreground">
               {t('nameLabel')}
             </label>
             <input
@@ -115,7 +115,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder={t('namePlaceholder')}
               disabled={status === 'loading'}
-              className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.name
+              className={`h-12 w-full rounded-xl border bg-background/70 px-4 text-sm text-white placeholder:text-muted-foreground/55 focus:outline-none ${errors.name
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
                 }`}
@@ -124,7 +124,7 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="email" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <label htmlFor="email" className="text-xs font-semibold text-foreground">
               {t('emailLabel')}
             </label>
             <input
@@ -135,7 +135,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder={t('emailPlaceholder')}
               disabled={status === 'loading'}
-              className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.email
+              className={`h-12 w-full rounded-xl border bg-background/70 px-4 text-sm text-white placeholder:text-muted-foreground/55 focus:outline-none ${errors.email
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
                 }`}
@@ -144,7 +144,7 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="subject" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <label htmlFor="subject" className="text-xs font-semibold text-foreground">
               {t('subjectLabel')}
             </label>
             <input
@@ -155,7 +155,7 @@ export function ContactForm() {
               onChange={handleChange}
               placeholder={t('subjectPlaceholder')}
               disabled={status === 'loading'}
-              className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.subject
+              className={`h-12 w-full rounded-xl border bg-background/70 px-4 text-sm text-white placeholder:text-muted-foreground/55 focus:outline-none ${errors.subject
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
                 }`}
@@ -164,7 +164,7 @@ export function ContactForm() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="message" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+            <label htmlFor="message" className="text-xs font-semibold text-foreground">
               {t('messageLabel')}
             </label>
             <textarea
@@ -175,7 +175,7 @@ export function ContactForm() {
               placeholder={t('messagePlaceholder')}
               disabled={status === 'loading'}
               rows={5}
-              className={`w-full p-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 resize-none ${errors.message
+              className={`w-full resize-none rounded-xl border bg-background/70 p-4 text-sm text-white placeholder:text-muted-foreground/55 focus:outline-none ${errors.message
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
                 }`}

@@ -92,7 +92,7 @@ export default async function LocaleLayout({
       <body className={`${inter.variable} font-sans flex flex-col min-h-screen`}>
         <NextIntlClientProvider messages={messages}>
           <Header />
-          <main className="flex-1">
+          <main id="main-content" className="flex-1" tabIndex={-1}>
             {children}
           </main>
           <Footer />

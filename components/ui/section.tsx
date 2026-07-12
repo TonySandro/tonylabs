@@ -5,9 +5,9 @@ import { cn } from "../../lib/utils"
 const sectionVariants = cva("w-full", {
   variants: {
     padding: {
-      default: "py-12 md:py-16 lg:py-24",
+      default: "py-14 md:py-20 lg:py-24",
       sm: "py-8 md:py-12",
-      lg: "py-16 md:py-24 lg:py-32",
+      lg: "py-20 md:py-28 lg:py-32",
       none: "py-0",
     },
   },

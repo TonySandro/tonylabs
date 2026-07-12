@@ -1,110 +1,68 @@
+import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { SaaSProduct } from '../../lib/content';
+import { Link } from '../../i18n/routing';
+import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Button } from '../ui/button';
-import { ArrowRight } from 'lucide-react';
 
-export function FeaturedSaaSSection() {
+export function FeaturedSaaSSection({ product }: { product: SaaSProduct | null }) {
   const t = useTranslations('HomePage');
+  if (!product) return null;
 
   return (
-    <Section padding="lg" className="border-t border-border/10">
+    <Section>
       <Container>
+        <div className="overflow-hidden rounded-[1.75rem] border border-primary/20 bg-gradient-to-br from-primary/[0.075] via-card/85 to-background">
+          <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+              <p className="eyebrow mb-5">{t('saasEyebrow')}</p>
+              <h2 className="text-balance text-3xl font-bold tracking-[-0.04em] text-white sm:text-5xl">{product.name}</h2>
+              <p className="mt-5 max-w-lg text-pretty text-sm leading-7 text-muted-foreground sm:text-base">{product.description}</p>
 
-        <div className="mb-16">
-          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-2">02 / PORTFOLIO & SAAS</p>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">{t('saasTitle')}</h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">FLAGSHIP SAAS PRODUCT</span>
-              <span className="px-2 py-0.5 bg-[#00875a]/20 text-[#00875a] text-[10px] font-bold rounded-sm uppercase">LIVE & SCALING</span>
-            </div>
-
-            <h3 className="text-4xl font-bold text-white mb-6">NPP Avalia</h3>
-
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-md">
-              A comprehensive digital platform for psychopedagogical and neuropsychopedagogical assessment. NPP Avalia digitizes complex diagnostic workflows, automates assessment scoring, and generates immediate cognitive reports, helping hundreds of specialists across Brazil scale their clinical operations.
-            </p>
-
-            <div className="flex gap-8 mb-10">
-              <div>
-                <p className="text-2xl font-bold text-white">12,400+</p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Assessments Run</p>
+              <div className="mt-8">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-white">{t('productBenefits')}</p>
+                <ul className="space-y-3">
+                  {product.benefits.map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-3 text-sm text-muted-foreground"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><Check className="h-3 w-3" /></span>{benefit}</li>
+                  ))}
+                </ul>
               </div>
-              <div>
-                <p className="text-2xl font-bold text-white">1,500+</p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Clinical Users</p>
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-white">99.99%</p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Uptime on AWS</p>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg">
+                  <Link href={{ pathname: '/saas/[slug]', params: { slug: product.slug } }}>{t('viewProduct')} <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href={product.officialUrl} target="_blank" rel="noopener noreferrer">{t('visitWebsite')} <ArrowUpRight className="ml-2 h-4 w-4" /></a>
+                </Button>
               </div>
             </div>
 
-            <Button asChild className="w-full sm:w-auto h-12 text-sm px-8">
-              <a href="https://nppavalia.com.br/" target="_blank" rel="noopener noreferrer">
-                Visit nppavalia.com.br <ArrowRight className="ml-2 w-4 h-4" />
-              </a>
-            </Button>
-          </div>
-
-          <div className="bg-card border border-border/40 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-            <div className="flex justify-between items-center mb-8 border-b border-border/40 pb-4">
-              <h4 className="text-sm font-bold text-white">NPP Avalia Diagnostic Suite</h4>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00875a]"></span>
-                <span className="text-[10px] text-muted-foreground">System Online</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-6">
-              <div className="col-span-1 border-r border-border/40 pr-6">
-                <div className="mb-6">
-                  <p className="text-xs font-bold text-white mb-1">Attention Test</p>
-                  <p className="text-[10px] text-primary">Active Battery</p>
+            <div className="relative min-h-[31rem] overflow-hidden border-t border-border/60 bg-[#080d13] p-5 sm:p-8 lg:border-l lg:border-t-0 lg:p-10">
+              <div className="grid-surface absolute inset-0 opacity-60" aria-hidden="true" />
+              <div className="glass-panel relative mx-auto max-w-xl overflow-hidden rounded-[1.35rem] border border-white/[0.09]">
+                <div className="flex items-center justify-between border-b border-border/65 px-5 py-4">
+                  <div className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary"><Sparkles className="h-4 w-4" /></span><div><p className="text-xs font-semibold text-white">{product.name}</p><p className="text-[9px] text-muted-foreground">Product workspace</p></div></div>
+                  <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/[0.07] px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Live</span>
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-muted-foreground mb-1">Memory Matrix</p>
-                  <p className="text-[10px] text-muted-foreground/50">Completed</p>
-                </div>
-              </div>
-
-              <div className="col-span-2">
-                <p className="text-xs font-bold text-white mb-6">Patient Cognitive Performance Index</p>
-
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-4">
-                    <p className="text-[10px] text-muted-foreground w-12">Visual</p>
-                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
-                      <div className="h-full bg-primary rounded-full w-[84%]"></div>
+                <div className="grid gap-3 p-5 sm:grid-cols-2">
+                  {product.features.map((feature, index) => (
+                    <div key={feature.title} className={`${index === 0 ? 'sm:col-span-2' : ''} rounded-xl border border-border/60 bg-background/75 p-4`}>
+                      <div className="mb-5 flex items-center justify-between"><LayoutDashboard className="h-4 w-4 text-primary" /><span className="font-mono text-[9px] text-muted-foreground">0{index + 1}</span></div>
+                      <h3 className="text-sm font-semibold text-white">{feature.title}</h3>
+                      <p className="mt-2 text-xs leading-5 text-muted-foreground">{feature.description}</p>
                     </div>
-                    <p className="text-[10px] text-primary w-6 text-right">84%</p>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <p className="text-[10px] text-muted-foreground w-12">Focus</p>
-                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
-                      <div className="h-full bg-primary rounded-full w-[92%]"></div>
-                    </div>
-                    <p className="text-[10px] text-primary w-6 text-right">92%</p>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <p className="text-[10px] text-muted-foreground w-12">Memory</p>
-                    <div className="flex-1 h-1.5 bg-background rounded-full overflow-hidden">
-                      <div className="h-full bg-primary rounded-full w-[71%]"></div>
-                    </div>
-                    <p className="text-[10px] text-primary w-6 text-right">71%</p>
+                  ))}
+                  <div className="rounded-xl border border-primary/15 bg-primary/[0.045] p-4">
+                    <p className="font-mono text-[9px] uppercase tracking-widest text-primary">Secure by design</p>
+                    <div className="mt-5 space-y-2"><span className="block h-1.5 w-5/6 rounded-full bg-primary/20" /><span className="block h-1.5 w-2/3 rounded-full bg-primary/10" /><span className="block h-1.5 w-3/4 rounded-full bg-primary/10" /></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
       </Container>
     </Section>
   );

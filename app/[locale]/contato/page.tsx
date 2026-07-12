@@ -66,28 +66,29 @@ export default async function ContactPage({
   const t = await getTranslations('ContactPage');
 
   return (
-    <main className="min-h-screen text-white bg-background pt-20">
-      <Section padding="lg" className="border-b border-border/10 pb-12">
-        <Container className="max-w-4xl text-center">
-          <span className="text-primary text-xs font-bold tracking-widest uppercase mb-3 block animate-pulse">
+    <main className="min-h-screen text-white">
+      <Section padding="lg" className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="grid-surface absolute inset-0 opacity-60" aria-hidden="true" />
+        <Container className="relative max-w-4xl text-center">
+          <span className="eyebrow mb-5">
             {locale === 'pt' ? 'CONTATO' : 'CONTACT'}
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-primary/80">
+          <h1 className="text-balance text-4xl font-extrabold tracking-[-0.045em] text-white md:text-6xl">
             {t('title')}
           </h1>
-          <p className="text-muted-foreground text-md md:text-lg leading-relaxed font-light">
+          <p className="mx-auto mt-6 max-w-3xl text-pretty text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
             {t('subtitle')}
           </p>
         </Container>
       </Section>
 
-      <Section padding="lg" className="pb-24">
+      <Section padding="lg">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
 
             <div className="flex flex-col gap-8">
               <div>
-                <h2 className="text-2xl font-bold text-white mb-4 tracking-tight">
+                <h2 className="mb-4 text-3xl font-bold tracking-[-0.035em] text-white">
                   {t('infoTitle')}
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6 font-light">
@@ -95,7 +96,7 @@ export default async function ContactPage({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {profile?.email && (
                   <a
                     href={`mailto:${profile.email}`}

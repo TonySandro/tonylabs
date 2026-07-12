@@ -52,30 +52,31 @@ export default async function SaaSPage({
   const t = await getTranslations('SaaSPage');
 
   return (
-    <main className="min-h-screen text-white bg-background pt-20">
-      <Section padding="lg" className="border-b border-border/10 pb-12">
-        <Container className="max-w-4xl text-center">
-          <span className="text-primary text-xs font-bold tracking-widest uppercase mb-3 block animate-pulse">
+    <main className="min-h-screen text-white">
+      <Section padding="lg" className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="grid-surface absolute inset-0 opacity-60" aria-hidden="true" />
+        <Container className="relative max-w-4xl text-center">
+          <span className="eyebrow mb-5">
             {locale === 'pt' ? 'SOLUÇÕES SAAS' : 'SAAS SOLUTIONS'}
           </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-primary/80">
+          <h1 className="text-balance text-4xl font-extrabold tracking-[-0.045em] text-white md:text-6xl">
             {t('title')}
           </h1>
-          <p className="text-muted-foreground text-md md:text-lg leading-relaxed font-light">
+          <p className="mx-auto mt-6 max-w-3xl text-pretty text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
             {t('subtitle')}
           </p>
         </Container>
       </Section>
 
-      <Section padding="lg" className="pb-24">
+      <Section padding="lg">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => {
               const isActive = product.status.toLowerCase() === 'active';
               return (
                 <Card
                   key={product.id}
-                  className="bg-card border-border/20 flex flex-col justify-between hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 shadow-xl relative overflow-hidden group"
+                  className="group relative flex min-h-[26rem] flex-col justify-between overflow-hidden border-border/65 bg-card/75 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30"
                 >
                   <CardContent className="pt-6">
                     {/* Glowing effect on hover */}
@@ -94,7 +95,7 @@ export default async function SaaSPage({
                       </span>
                     </div>
 
-                    <CardTitle className="text-2xl text-white mb-3 tracking-tight relative z-10 group-hover:text-primary transition-colors">
+                    <CardTitle className="relative z-10 mb-3 text-2xl tracking-[-0.035em] text-white transition-colors group-hover:text-primary">
                       {product.name}
                     </CardTitle>
 
@@ -115,7 +116,7 @@ export default async function SaaSPage({
                   </CardContent>
 
                   <div className="px-6 pb-6 mt-auto flex flex-col gap-2 relative z-10">
-                    <Button asChild variant="outline" className="w-full text-xs hover:bg-primary hover:text-black transition-colors duration-300 border-border/30">
+                    <Button asChild variant="outline" className="w-full text-xs">
                       <Link href={{ pathname: '/saas/[slug]', params: { slug: product.slug } }}>
                         {locale === 'pt' ? 'Ver Detalhes' : 'View Details'} <ArrowRight className="ml-2 w-3.5 h-3.5" />
                       </Link>
@@ -135,9 +136,9 @@ export default async function SaaSPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="bg-card/20 border-t border-border/10">
+      <Section padding="lg" className="border-t border-white/[0.06] bg-white/[0.015]">
         <Container className="max-w-4xl">
-          <div className="bg-gradient-to-r from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+          <div className="glass-panel relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[1.5rem] border border-primary/20 p-8 md:flex-row md:p-12">
             <div className="flex-1 text-center md:text-left z-10">
               <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">
                 {t('ctaTitle')}

@@ -1,94 +1,61 @@
+import { ArrowRight, Box, Layers3, Server } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type { Project } from '../../lib/content';
+import { Link } from '../../i18n/routing';
+import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Card, CardTitle, CardDescription, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
-import { Link } from '../../i18n/routing';
 
-export function FeaturedProjectsSection() {
+const icons = [Server, Layers3, Box];
+
+export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
   const t = useTranslations('HomePage');
 
   return (
-    <Section padding="lg" className="border-t border-border/10">
+    <Section className="border-y border-white/[0.06] bg-white/[0.012]">
       <Container>
-        <div className="mb-12">
-          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-2">SELECTED ENGINEERING PROJECTS</p>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">{t('projectsTitle')}</h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">INFRASTRUCTURE</span>
-                <span className="px-2 py-0.5 bg-[#00875a]/20 text-[#00875a] text-[10px] font-bold rounded-sm uppercase">STABLE</span>
-              </div>
-              <CardTitle className="text-xl text-white mb-3">Nexus API Gateway</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                High-performance API gateway engineered in Go and Node.js. Handles 50M+ daily requests with distributed tracing, token bucket rate limiting, and dynamic routing.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Go</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Redis</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Architecture
-              </Button>
-            </div>
-          </Card>
-
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">DEVOPS & CLOUD</span>
-                <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded-sm uppercase">PRODUCTION</span>
-              </div>
-              <CardTitle className="text-xl text-white mb-3">Orion K8s Operator</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                Custom Kubernetes operator built in Go to automate the scaling, multi-region backups, and hot failover orchestration for distributed analytical databases.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Go</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Kubernetes</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Repository
-              </Button>
-            </div>
-          </Card>
-
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">DISTRIBUTED SYSTEMS</span>
-                <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded-sm uppercase">BETA</span>
-              </div>
-              <CardTitle className="text-xl text-white mb-3">Aether Event Broker</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                A lightweight, sub-millisecond latency distributed event broker utilizing Clean Architecture, designed for fast message replication and event sourcing.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">TypeScript</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Clean Arch</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Source
-              </Button>
-            </div>
-          </Card>
-        </div>
-
-        <div className="mt-8 text-center">
-          <Button asChild variant="outline">
-            <Link href="/projetos">Ver Todos os Projetos</Link>
+        <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow mb-4">{t('projectsEyebrow')}</p>
+            <h2 className="text-balance text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl">{t('projectsTitle')}</h2>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">{t('projectsDescription')}</p>
+          </div>
+          <Button asChild variant="outline" className="w-full shrink-0 sm:w-auto">
+            <Link href="/projetos">{t('viewAllProjects')} <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
+
+        {projects.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-border p-12 text-center text-sm text-muted-foreground">{t('projectsEmpty')}</div>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-12">
+            {projects.slice(0, 3).map((project, index) => {
+              const Icon = icons[index % icons.length];
+              return (
+                <article key={project.id} className={`${index === 0 ? 'lg:col-span-6' : 'lg:col-span-3'} group relative flex min-h-[23rem] flex-col overflow-hidden rounded-[1.5rem] border border-border/65 bg-card/75 p-6 transition-all hover:-translate-y-1 hover:border-primary/30 sm:p-7`}>
+                  <div className="absolute right-0 top-0 h-44 w-44 translate-x-16 -translate-y-16 rounded-full bg-primary/[0.055] blur-2xl transition-colors group-hover:bg-primary/[0.09]" aria-hidden="true" />
+                  <div className="relative flex items-center justify-between gap-4">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-background text-primary"><Icon className="h-5 w-5" /></span>
+                    <span className="rounded-full border border-emerald-400/15 bg-emerald-400/[0.06] px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-widest text-emerald-300">{project.status}</span>
+                  </div>
+                  <div className="relative mt-auto pt-16">
+                    <p className="mb-3 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-primary">{project.categories.join(' · ')}</p>
+                    <h3 className={`${index === 0 ? 'text-3xl' : 'text-2xl'} text-balance font-bold tracking-[-0.035em] text-white`}>{project.title}</h3>
+                    <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{project.shortDescription}</p>
+                    <div className="mt-6 flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((technology) => (
+                        <span key={technology} className="rounded-md border border-border/70 bg-background/70 px-2 py-1 font-mono text-[9px] text-muted-foreground">{technology}</span>
+                      ))}
+                    </div>
+                    <Link href={{ pathname: '/projetos/[slug]', params: { slug: project.slug } }} className="mt-7 inline-flex items-center text-sm font-semibold text-white transition-colors hover:text-primary">
+                      {t('viewCaseStudy')} <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </Container>
     </Section>
   );

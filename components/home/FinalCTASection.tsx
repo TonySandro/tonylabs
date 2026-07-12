@@ -1,89 +1,32 @@
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../i18n/routing';
+import { Button } from '../ui/button';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Button } from '../ui/button';
-import { ArrowRight } from 'lucide-react';
-
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
+import { GithubIcon, LinkedinIcon } from '../ui/social-icons';
 
 export function FinalCTASection() {
   const t = useTranslations('HomePage');
 
   return (
-    <Section padding="lg" className="border-t border-border/10 pb-24">
-      <Container className="max-w-5xl">
-        <div className="bg-gradient-to-br from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-14 shadow-2xl relative overflow-hidden">
-
-          {/* Decorative glow */}
-          <div className="absolute -top-16 -right-16 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-
-          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-4">
-            03 / INQUIRIES
-          </p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <Section className="pt-6 md:pt-10">
+      <Container>
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-card p-7 sm:p-10 lg:p-14">
+          <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-primary/[0.08] blur-3xl" aria-hidden="true" />
+          <div className="relative grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
-                {t('finalCtaTitle')}
-              </h2>
-              <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-md">
-                {t('finalCtaDescription')}
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <Button asChild size="lg" className="w-full sm:w-auto shadow-lg shadow-primary/20">
-                  <Link href="/contato">
-                    {t('finalCtaButton')} <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
+              <p className="eyebrow mb-5">{t('finalEyebrow')}</p>
+              <h2 className="text-balance max-w-2xl text-3xl font-bold tracking-[-0.04em] text-white sm:text-5xl">{t('finalCtaTitle')}</h2>
+              <p className="mt-5 max-w-xl text-pretty text-sm leading-7 text-muted-foreground sm:text-base">{t('finalCtaDescription')}</p>
+              <Button asChild size="lg" className="mt-8 w-full sm:w-auto">
+                <Link href="/contato">{t('finalCtaButton')} <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
             </div>
-
-            <div className="flex flex-col gap-4 text-sm text-muted-foreground">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">
-                DIRECT CONNECTIVITY
-              </p>
-              <a
-                href="https://www.linkedin.com/in/tony-duarte"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 hover:text-white transition-colors group"
-              >
-                <LinkedinIcon className="w-4 h-4 text-primary shrink-0" />
-                linkedin.com/in/tony-duarte
-              </a>
-              <a
-                href="https://github.com/TonySandro"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 hover:text-white transition-colors group"
-              >
-                <GithubIcon className="w-4 h-4 text-primary shrink-0" />
-                github.com/TonySandro
-              </a>
-              <a
-                href="mailto:tonysduarte101@gmail.com"
-                className="flex items-center gap-3 hover:text-white transition-colors group"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-primary shrink-0">
-                  <rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                tonysduarte101@gmail.com
-              </a>
+            <div className="border-t border-border/60 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">{t('finalSideLabel')}</p>
+              <a href="https://www.linkedin.com/in/tony-duarte" target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-t border-border/60 py-4 text-sm text-white"><span className="flex items-center gap-3"><LinkedinIcon className="h-4 w-4 text-primary" /> LinkedIn</span><ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" /></a>
+              <a href="https://github.com/TonySandro" target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-y border-border/60 py-4 text-sm text-white"><span className="flex items-center gap-3"><GithubIcon className="h-4 w-4 text-primary" /> GitHub</span><ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" /></a>
             </div>
           </div>
         </div>
