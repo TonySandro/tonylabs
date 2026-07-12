@@ -7,8 +7,7 @@ import { Button } from '../../../components/ui/button';
 import { Card, CardContent, CardDescription, CardTitle } from '../../../components/ui/card';
 import { Link } from '../../../i18n/routing';
 import { ArrowRight, Globe, Sparkles, Zap } from 'lucide-react';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { getLocalizedUrl } from '../../../lib/site-url';
 
 export async function generateMetadata({
   params,
@@ -22,21 +21,22 @@ export async function generateMetadata({
   const description = isPt
     ? 'Soluções de software prontas para uso, desenvolvidas para resolver problemas reais de negócios e otimizar processos.'
     : 'Ready-to-use software solutions, developed to solve real business problems and optimize workflows.';
+  const canonical = getLocalizedUrl(locale, '/saas');
 
   return {
     title,
     description,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/saas`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/saas`,
-        'en': `${BASE_URL}/en/saas`,
+        'pt-BR': getLocalizedUrl('pt', '/saas'),
+        'en': getLocalizedUrl('en', '/saas'),
       },
     },
     openGraph: {
       title: `${title} | Tony Sandro`,
       description,
-      url: `${BASE_URL}/${locale}/saas`,
+      url: canonical,
     },
   };
 }

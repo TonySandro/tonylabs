@@ -5,9 +5,9 @@ import { Container } from '../../../../components/ui/container';
 import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
 import { Link } from '../../../../i18n/routing';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { getLocalizedUrl } from '../../../../lib/site-url';
+import { notFound } from 'next/navigation';
 
 export async function generateMetadata({
   params,
@@ -19,20 +19,23 @@ export async function generateMetadata({
 
   if (!project) return {};
 
+  const href = { pathname: '/projetos/[slug]' as const, params: { slug } };
+  const canonical = getLocalizedUrl(locale, href);
+
   return {
     title: project.title,
     description: project.shortDescription,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/projetos/${slug}`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/projetos/${slug}`,
-        'en': `${BASE_URL}/en/projetos/${slug}`,
+        'pt-BR': getLocalizedUrl('pt', href),
+        'en': getLocalizedUrl('en', href),
       },
     },
     openGraph: {
       title: `${project.title} | Tony Sandro`,
       description: project.shortDescription,
-      url: `${BASE_URL}/${locale}/projetos/${slug}`,
+      url: canonical,
     },
     keywords: project.technologies,
   };
@@ -72,17 +75,7 @@ export default async function ProjectDetailPage({
   const project = await getProjectBySlug(slug, locale);
   const t = await getTranslations('ProjectsPage');
 
-  if (!project) {
-    return (
-      <main className="min-h-screen text-white bg-background flex flex-col items-center justify-center pt-20">
-        <ShieldAlert className="w-16 h-16 text-red-500 mb-4" />
-        <h1 className="text-2xl font-bold mb-4">Project Not Found</h1>
-        <Button asChild>
-          <Link href="/projetos">Back to Projects</Link>
-        </Button>
-      </main>
-    );
-  }
+  if (!project) notFound();
 
   return (
     <main className="min-h-screen text-white bg-background pt-20">

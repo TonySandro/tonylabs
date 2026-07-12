@@ -1,92 +1,81 @@
-import { useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { getProjects } from '../../lib/content';
+import { Link } from '../../i18n/routing';
+import { Button } from '../ui/button';
+import { Card, CardContent, CardDescription, CardTitle } from '../ui/card';
 import { Container } from '../ui/container';
 import { Section } from '../ui/section';
-import { Card, CardTitle, CardDescription, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
-import { Link } from '../../i18n/routing';
 
-export function FeaturedProjectsSection() {
-  const t = useTranslations('HomePage');
+export async function FeaturedProjectsSection() {
+  const locale = await getLocale();
+  const t = await getTranslations('HomePage');
+  const projects = (await getProjects(locale))
+    .filter((project) => project.isFeatured)
+    .slice(0, 3);
+
+  if (projects.length === 0) return null;
 
   return (
     <Section padding="lg" className="border-t border-border/10">
       <Container>
         <div className="mb-12">
-          <p className="text-primary text-xs font-bold tracking-widest uppercase mb-2">SELECTED ENGINEERING PROJECTS</p>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">{t('projectsTitle')}</h2>
+          <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">
+            {t('projectsEyebrow')}
+          </p>
+          <h2 className="mb-2 text-3xl font-bold tracking-tight text-white">
+            {t('projectsTitle')}
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">INFRASTRUCTURE</span>
-                <span className="px-2 py-0.5 bg-[#00875a]/20 text-[#00875a] text-[10px] font-bold rounded-sm uppercase">STABLE</span>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {projects.map((project) => (
+            <Card
+              key={project.id}
+              className="flex flex-col justify-between border-border/30 bg-card"
+            >
+              <CardContent className="pt-6">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {project.categories[0]}
+                  </span>
+                  <span className="rounded-sm bg-primary/20 px-2 py-0.5 text-[10px] font-bold uppercase text-primary">
+                    {project.status}
+                  </span>
+                </div>
+                <CardTitle className="mb-3 text-xl text-white">{project.title}</CardTitle>
+                <CardDescription className="mb-6 text-sm leading-relaxed">
+                  {project.shortDescription}
+                </CardDescription>
+                <div className="mb-6 flex flex-wrap gap-2">
+                  {project.technologies.slice(0, 3).map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded bg-secondary px-2 py-1 text-xs text-muted-foreground"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+              <div className="mt-auto px-6 pb-6">
+                <Button asChild variant="outline" className="w-full text-xs">
+                  <Link
+                    href={{
+                      pathname: '/projetos/[slug]',
+                      params: { slug: project.slug },
+                    }}
+                  >
+                    {t('projectDetails')}
+                  </Link>
+                </Button>
               </div>
-              <CardTitle className="text-xl text-white mb-3">Nexus API Gateway</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                High-performance API gateway engineered in Go and Node.js. Handles 50M+ daily requests with distributed tracing, token bucket rate limiting, and dynamic routing.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Go</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Redis</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Architecture
-              </Button>
-            </div>
-          </Card>
-
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">DEVOPS & CLOUD</span>
-                <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded-sm uppercase">PRODUCTION</span>
-              </div>
-              <CardTitle className="text-xl text-white mb-3">Orion K8s Operator</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                Custom Kubernetes operator built in Go to automate the scaling, multi-region backups, and hot failover orchestration for distributed analytical databases.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Go</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Kubernetes</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Repository
-              </Button>
-            </div>
-          </Card>
-
-          <Card className="bg-card border-border/30 flex flex-col justify-between">
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] text-muted-foreground uppercase tracking-widest">DISTRIBUTED SYSTEMS</span>
-                <span className="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded-sm uppercase">BETA</span>
-              </div>
-              <CardTitle className="text-xl text-white mb-3">Aether Event Broker</CardTitle>
-              <CardDescription className="text-sm mb-6 leading-relaxed">
-                A lightweight, sub-millisecond latency distributed event broker utilizing Clean Architecture, designed for fast message replication and event sourcing.
-              </CardDescription>
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">TypeScript</span>
-                <span className="text-xs px-2 py-1 rounded bg-secondary text-muted-foreground">Clean Arch</span>
-              </div>
-            </CardContent>
-            <div className="px-6 pb-6 mt-auto">
-              <Button variant="outline" className="w-full text-xs" disabled>
-                View Source
-              </Button>
-            </div>
-          </Card>
+            </Card>
+          ))}
         </div>
 
         <div className="mt-8 text-center">
           <Button asChild variant="outline">
-            <Link href="/projetos">Ver Todos os Projetos</Link>
+            <Link href="/projetos">{t('projectsViewAll')}</Link>
           </Button>
         </div>
       </Container>

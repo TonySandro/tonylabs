@@ -28,7 +28,7 @@ export function HighlightsSection({ profile }: { profile: Profile | null }) {
         <div className="mb-12 text-left">
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-2">{t('highlightsTitle')}</h2>
           <p className="text-muted-foreground text-sm max-w-2xl">
-            Engineered with precision. Designed for scale, security, and exceptional performance.
+            {t('highlightsDescription')}
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export function HighlightsSection({ profile }: { profile: Profile | null }) {
                 {specialty}
               </CardTitle>
               <CardDescription className="text-sm leading-relaxed">
-                Expertise robusta em {specialty.toLowerCase()}, construindo soluções escaláveis e arquiteturas limpas para garantir alta performance.
+                {t('specialtyDescription', { specialty: specialty.toLowerCase() })}
               </CardDescription>
             </Card>
           ))}

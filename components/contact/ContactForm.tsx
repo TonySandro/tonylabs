@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '../ui/button';
 import { Card, CardContent } from '../ui/card';
-import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
-export function ContactForm() {
+export function ContactForm({ recipientEmail }: { recipientEmail: string }) {
   const t = useTranslations('ContactPage');
 
   const [formData, setFormData] = useState({
@@ -23,7 +23,7 @@ export function ContactForm() {
     message: ''
   });
 
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'success'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -31,6 +31,7 @@ export function ContactForm() {
     if (errors[name as keyof typeof errors]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
     }
+    setStatus('idle');
   };
 
   const validate = () => {
@@ -64,20 +65,15 @@ export function ContactForm() {
     return isValid;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    setStatus('loading');
+    const body = `${t('nameLabel')}: ${formData.name}\n${t('emailLabel')}: ${formData.email}\n\n${formData.message}`;
+    const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
 
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
-      console.error(err);
-      setStatus('error');
-    }
+    setStatus('success');
+    window.location.assign(mailtoUrl);
   };
 
   return (
@@ -95,13 +91,6 @@ export function ContactForm() {
           </div>
         )}
 
-        {status === 'error' && (
-          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl flex items-start gap-3 animate-fadeIn">
-            <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
-            <p className="text-sm font-medium">{t('errorMessage')}</p>
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
@@ -114,7 +103,6 @@ export function ContactForm() {
               value={formData.name}
               onChange={handleChange}
               placeholder={t('namePlaceholder')}
-              disabled={status === 'loading'}
               className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.name
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
@@ -134,7 +122,6 @@ export function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               placeholder={t('emailPlaceholder')}
-              disabled={status === 'loading'}
               className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.email
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
@@ -154,7 +141,6 @@ export function ContactForm() {
               value={formData.subject}
               onChange={handleChange}
               placeholder={t('subjectPlaceholder')}
-              disabled={status === 'loading'}
               className={`w-full h-11 px-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 ${errors.subject
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                 : 'border-border/30 focus:border-primary focus:ring-1 focus:ring-primary'
@@ -173,7 +159,6 @@ export function ContactForm() {
               value={formData.message}
               onChange={handleChange}
               placeholder={t('messagePlaceholder')}
-              disabled={status === 'loading'}
               rows={5}
               className={`w-full p-4 rounded-lg bg-background border text-white text-sm placeholder-muted-foreground/50 focus:outline-none transition-all duration-300 resize-none ${errors.message
                 ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -185,17 +170,9 @@ export function ContactForm() {
 
           <Button
             type="submit"
-            disabled={status === 'loading'}
             className="w-full h-12 shadow-lg shadow-primary/20 flex items-center justify-center font-bold"
           >
-            {status === 'loading' ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                {t('sendingButton')}
-              </>
-            ) : (
-              t('sendButton')
-            )}
+            {t('sendButton')}
           </Button>
         </form>
       </CardContent>

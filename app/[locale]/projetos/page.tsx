@@ -6,8 +6,7 @@ import { Section } from '../../../components/ui/section';
 import { Button } from '../../../components/ui/button';
 import { Link } from '../../../i18n/routing';
 import { ProjectsGrid } from '../../../components/projects/ProjectsGrid';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { getLocalizedUrl } from '../../../lib/site-url';
 
 export async function generateMetadata({
   params,
@@ -21,21 +20,22 @@ export async function generateMetadata({
   const description = isPt
     ? 'Exploração de desafios reais de engenharia de software, desenvolvimento de infraestrutura e arquitetura de sistemas distribuídos.'
     : 'Exploration of real-world software engineering challenges, infrastructure development, and distributed systems architecture.';
+  const canonical = getLocalizedUrl(locale, '/projetos');
 
   return {
     title,
     description,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/projetos`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/projetos`,
-        'en': `${BASE_URL}/en/projetos`,
+        'pt-BR': getLocalizedUrl('pt', '/projetos'),
+        'en': getLocalizedUrl('en', '/projetos'),
       },
     },
     openGraph: {
       title: `${title} | Tony Sandro`,
       description,
-      url: `${BASE_URL}/${locale}/projetos`,
+      url: canonical,
     },
   };
 }

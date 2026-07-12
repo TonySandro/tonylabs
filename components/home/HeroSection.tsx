@@ -21,11 +21,11 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            Building scalable software, SaaS platforms, and AI systems.
+            {t('heroTitle')}
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground mb-8 leading-relaxed max-w-xl">
-            Specializing in high-performance backends, clean microservices, modern cloud architecture, applied artificial intelligence, and end-to-end SaaS engineering.
+            {t('heroDescription')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">

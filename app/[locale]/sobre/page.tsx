@@ -14,8 +14,7 @@ import {
   Calendar,
   ArrowUpRight
 } from 'lucide-react';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { getLocalizedUrl } from '../../../lib/site-url';
 
 export async function generateMetadata({
   params,
@@ -31,21 +30,22 @@ export async function generateMetadata({
     (isPt
       ? 'Engenheiro de Software e SaaS Builder com foco em arquiteturas escaláveis e produtos de alto impacto.'
       : 'Software Engineer and SaaS Builder focused on scalable architectures and high-impact products.');
+  const canonical = getLocalizedUrl(locale, '/sobre');
 
   return {
     title,
     description,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/sobre`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/sobre`,
-        'en': `${BASE_URL}/en/sobre`,
+        'pt-BR': getLocalizedUrl('pt', '/sobre'),
+        'en': getLocalizedUrl('en', '/sobre'),
       },
     },
     openGraph: {
       title: `${title} | Tony Sandro`,
       description,
-      url: `${BASE_URL}/${locale}/sobre`,
+      url: canonical,
     },
   };
 }

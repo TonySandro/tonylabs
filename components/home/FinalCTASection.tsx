@@ -32,7 +32,7 @@ export function FinalCTASection() {
           <div className="absolute -top-16 -right-16 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
           <p className="text-primary text-xs font-bold tracking-widest uppercase mb-4">
-            03 / INQUIRIES
+            {t('finalCtaEyebrow')}
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -55,7 +55,7 @@ export function FinalCTASection() {
 
             <div className="flex flex-col gap-4 text-sm text-muted-foreground">
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 mb-2">
-                DIRECT CONNECTIVITY
+                {t('directConnectivity')}
               </p>
               <a
                 href="https://www.linkedin.com/in/tony-duarte"

@@ -6,8 +6,8 @@ import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
 import { Link } from '../../../../i18n/routing';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldAlert, Sparkles, Target, Zap } from 'lucide-react';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { getLocalizedUrl } from '../../../../lib/site-url';
+import { notFound } from 'next/navigation';
 
 export async function generateMetadata({
   params,
@@ -19,20 +19,23 @@ export async function generateMetadata({
 
   if (!product) return {};
 
+  const href = { pathname: '/saas/[slug]' as const, params: { slug } };
+  const canonical = getLocalizedUrl(locale, href);
+
   return {
     title: product.name,
     description: product.shortDescription,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/saas/${slug}`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/saas/${slug}`,
-        'en': `${BASE_URL}/en/saas/${slug}`,
+        'pt-BR': getLocalizedUrl('pt', href),
+        'en': getLocalizedUrl('en', href),
       },
     },
     openGraph: {
       title: `${product.name} | Tony Sandro`,
       description: product.shortDescription,
-      url: `${BASE_URL}/${locale}/saas/${slug}`,
+      url: canonical,
     },
   };
 }
@@ -64,17 +67,7 @@ export default async function SaaSProductDetailPage({
   const product = await getSaaSProductBySlug(slug, locale);
   const t = await getTranslations('SaaSPage');
 
-  if (!product) {
-    return (
-      <main className="min-h-screen text-white bg-background flex flex-col items-center justify-center pt-20">
-        <ShieldAlert className="w-16 h-16 text-red-500 mb-4" />
-        <h1 className="text-2xl font-bold mb-4">SaaS Product Not Found</h1>
-        <Button asChild>
-          <Link href="/saas">Back to SaaS</Link>
-        </Button>
-      </main>
-    );
-  }
+  if (!product) notFound();
 
   const isActive = product.status.toLowerCase() === 'active';
 

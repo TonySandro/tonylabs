@@ -5,8 +5,7 @@ import { Container } from '../../../components/ui/container';
 import { Section } from '../../../components/ui/section';
 import { ContactForm } from '../../../components/contact/ContactForm';
 import { Mail, MapPin, ExternalLink } from 'lucide-react';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tonylabs.dev';
+import { getLocalizedUrl } from '../../../lib/site-url';
 
 export async function generateMetadata({
   params,
@@ -20,21 +19,22 @@ export async function generateMetadata({
   const description = isPt
     ? 'Vamos construir algo incrível juntos. Preencha o formulário ou utilize os canais diretos de conexão com Tony Sandro.'
     : "Let's build something amazing together. Fill out the form or connect directly with Tony Sandro.";
+  const canonical = getLocalizedUrl(locale, '/contato');
 
   return {
     title,
     description,
     alternates: {
-      canonical: `${BASE_URL}/${locale}/contato`,
+      canonical,
       languages: {
-        'pt-BR': `${BASE_URL}/pt/contato`,
-        'en': `${BASE_URL}/en/contato`,
+        'pt-BR': getLocalizedUrl('pt', '/contato'),
+        'en': getLocalizedUrl('en', '/contato'),
       },
     },
     openGraph: {
       title: `${title} | Tony Sandro`,
       description,
-      url: `${BASE_URL}/${locale}/contato`,
+      url: canonical,
     },
   };
 }
@@ -177,7 +177,7 @@ export default async function ContactPage({
             </div>
 
             <div>
-              <ContactForm />
+              {profile?.email && <ContactForm recipientEmail={profile.email} />}
             </div>
 
           </div>
