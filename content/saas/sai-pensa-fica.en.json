@@ -1,0 +1,34 @@
+{
+  "id": "sai-pensa-fica",
+  "name": "Veredito do Brasil",
+  "slug": "sai-pensa-fica",
+  "shortDescription": "Interactive application for fans to evaluate Brazilian National Team players.",
+  "description": "Veredito do Brasil is an interactive experience where fans can evaluate Brazilian National Team players by dragging them into three categories: Leave, Think, or Stay. It helps build the ideal squad for the 2026 World Cup based on real-time public opinion.",
+  "problem": "Lack of interactive and engaging platforms for fans to express and visualize collective opinions in a structured way about the national team's roster.",
+  "targetAudience": [
+    "Football fans",
+    "Brazilian National Team fans",
+    "Sports community"
+  ],
+  "benefits": [
+    "Interactive drag-and-drop experience",
+    "Real-time results visualization",
+    "Gamified fan engagement"
+  ],
+  "features": [
+    {
+      "title": "Interactive Drag and Drop",
+      "description": "Fluid, mobile-first interface to categorize players."
+    },
+    {
+      "title": "Real-Time Results",
+      "description": "Consolidation and display of community votes using Redis."
+    }
+  ],
+  "officialUrl": "https://selecaobrasileira2030.tonylabs.com.br",
+  "ctaLabel": "View Project",
+  "ctaUrl": "https://selecaobrasileira2030.tonylabs.com.br",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": false
+}

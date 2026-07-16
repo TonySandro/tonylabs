@@ -1,0 +1,34 @@
+{
+  "id": "sai-pensa-fica",
+  "name": "Veredito do Brasil",
+  "slug": "sai-pensa-fica",
+  "shortDescription": "Aplicação interativa para a torcida avaliar os jogadores da Seleção Brasileira.",
+  "description": "O Veredito do Brasil é uma experiência interativa onde os torcedores podem avaliar os jogadores da Seleção Brasileira arrastando-os para três categorias: Sai, Pensa ou Fica. Ajuda a montar a convocação ideal para a Copa do Mundo 2026 com base na opinião pública em tempo real.",
+  "problem": "Falta de plataformas interativas e engajadoras para a torcida expressar e visualizar a opinião coletiva de forma estruturada sobre o elenco da Seleção Brasileira.",
+  "targetAudience": [
+    "Torcedores de futebol",
+    "Fãs da Seleção Brasileira",
+    "Comunidade esportiva"
+  ],
+  "benefits": [
+    "Experiência interativa de drag-and-drop",
+    "Visualização de resultados em tempo real",
+    "Engajamento gamificado da torcida"
+  ],
+  "features": [
+    {
+      "title": "Drag and Drop Interativo",
+      "description": "Interface fluida e mobile-first para categorizar jogadores."
+    },
+    {
+      "title": "Resultados em Tempo Real",
+      "description": "Consolidação e exibição dos votos da comunidade com Redis."
+    }
+  ],
+  "officialUrl": "https://selecaobrasileira2030.tonylabs.com.br",
+  "ctaLabel": "Ver Projeto",
+  "ctaUrl": "https://selecaobrasileira2030.tonylabs.com.br",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": false
+}

@@ -24,7 +24,7 @@ export async function generateMetadata({
     metadataBase: new URL(BASE_URL),
     title: {
       default: isPt
-        ? 'Tony Sandro | Software Engineer & SaaS Builder'
+        ? 'Tony Sandro | Engenheiro de Software & Criador de SaaS'
         : 'Tony Sandro | Software Engineer & SaaS Builder',
       template: '%s | Tony Sandro',
     },
@@ -43,18 +43,29 @@ export async function generateMetadata({
       url: `${BASE_URL}/${locale}`,
       siteName: 'Tony Sandro',
       title: isPt
-        ? 'Tony Sandro | Software Engineer & SaaS Builder'
+        ? 'Tony Sandro | Engenheiro de Software & Criador de SaaS'
         : 'Tony Sandro | Software Engineer & SaaS Builder',
       description: isPt
         ? 'Engenheiro de Software especializado em arquiteturas escaláveis, microsserviços, DevOps e produtos SaaS de alto impacto.'
         : 'Software Engineer specializing in scalable architectures, microservices, DevOps and high-impact SaaS products.',
+      images: [
+        {
+          url: `${BASE_URL}/avatar.jpg`,
+          width: 800,
+          height: 800,
+          alt: 'Tony Sandro',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Tony Sandro | Software Engineer & SaaS Builder',
+      title: isPt
+        ? 'Tony Sandro | Engenheiro de Software & Criador de SaaS'
+        : 'Tony Sandro | Software Engineer & SaaS Builder',
       description: isPt
         ? 'Engenheiro de Software especializado em arquiteturas escaláveis, microsserviços e SaaS.'
         : 'Software Engineer specializing in scalable architectures, microservices and SaaS.',
+      images: [`${BASE_URL}/avatar.jpg`],
       creator: '@tonysandro',
     },
     alternates: {
@@ -96,6 +107,30 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Tony Sandro',
+              url: BASE_URL,
+              image: `${BASE_URL}/avatar.jpg`,
+              sameAs: [
+                'https://github.com/TonySandro',
+                'https://linkedin.com/in/tonysandro',
+                'https://twitter.com/tonysandro',
+              ],
+              jobTitle: 'Software Engineer',
+              worksFor: {
+                '@type': 'Organization',
+                name: 'TonyLabs'
+              }
+            })
+          }}
+        />
+      </head>
       <body className={`${inter.variable} font-sans flex flex-col min-h-screen`}>
         <NextIntlClientProvider messages={messages}>
           <Header />
