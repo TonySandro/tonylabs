@@ -11,7 +11,9 @@ export function Header() {
   const navItems = [
     { label: t('home'), href: '/' },
     { label: t('about'), href: '/sobre' },
+    { label: t('projects'), href: '/projetos' },
     { label: t('saas'), href: '/saas' },
+    { label: t('blog'), href: '/blog' },
     { label: t('contact'), href: '/contato' },
   ];
 

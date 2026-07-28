@@ -1,0 +1,13 @@
+{
+  "slug": "ia-aplicada-saas",
+  "title": "IA Aplicada a Produtos SaaS: Incorporando LLMs e Agentes em Plataformas Web",
+  "description": "Como integrar modelos de linguagem de grande porte (LLMs) e agentes inteligentes em produtos SaaS para automatizar fluxos complexos.",
+  "cluster": "ia",
+  "publishedAt": "2026-07-15",
+  "author": "Tony Sandro",
+  "readingTime": "9 min",
+  "keywords": ["IA", "SaaS", "LLMs", "Agentes Autônomos", "AI Engineering", "TypeScript"],
+  "content": "A integração de Inteligência Artificial Generativa em produtos SaaS transforma a experiência do usuário de reativa para proativa e produtiva.\n\n### Arquitetura de Aplicações Orientadas a IA\n\n- **RAG (Retrieval-Augmented Generation)**: Enriquecimento de prompts com contexto de bases de dados do usuário.\n- **Agentes com Calling de Ferramentas**: Agentes que executam chamadas de API e manipulam dados em background.\n- **Cache Semântico**: Redução de custos e latência reutilizando respostas de queries similares.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

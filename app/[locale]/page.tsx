@@ -15,22 +15,28 @@ export async function generateMetadata({
   const { locale } = await params;
   const isPt = locale === 'pt';
 
+  const title = 'Tony Sandro | Software Engineer | TONYLABS';
+  const description = isPt
+    ? 'Software Engineer especializado em Node.js, TypeScript, Microsserviços, AWS, DevOps e desenvolvimento de plataformas SaaS.'
+    : 'Software Engineer specializing in Node.js, TypeScript, Microservices, AWS, DevOps, and SaaS platform development.';
+
   return {
-    title: isPt
-      ? 'Engenheiro de Software & Criador de SaaS'
-      : 'Software Engineer & SaaS Builder',
-    description: isPt
-      ? 'Engenheiro de Software especializado em arquiteturas escaláveis, microsserviços, DevOps e produtos SaaS de alto impacto. Construindo o futuro digital.'
-      : 'Software Engineer specializing in scalable architectures, microservices, DevOps and high-impact SaaS products. Building the digital future.',
+    title,
+    description,
     alternates: {
       canonical: `${BASE_URL}/${locale}`,
+      languages: {
+        'pt-BR': `${BASE_URL}/pt`,
+        'en': `${BASE_URL}/en`,
+      },
     },
     openGraph: {
+      title,
+      description,
       url: `${BASE_URL}/${locale}`,
     },
   };
 }
-
 
 export default async function HomePage({
   params,
@@ -38,7 +44,7 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  
+
   // Fetch data
   const profile = await getProfile(locale);
 

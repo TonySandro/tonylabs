@@ -1,0 +1,13 @@
+{
+  "slug": "cicd-github-actions",
+  "title": "Pipelines de CI/CD Automatizadas com GitHub Actions para Aplicações TypeScript",
+  "description": "Automatize testes, análise estática de código (ESLint/Prettier) e deploys em produção com workflows eficientes no GitHub Actions.",
+  "cluster": "devops",
+  "publishedAt": "2026-07-10",
+  "author": "Tony Sandro",
+  "readingTime": "7 min",
+  "keywords": ["CI/CD", "GitHub Actions", "DevOps", "TypeScript", "Node.js", "Automation"],
+  "content": "A automação de integração contínua (CI) e entrega contínua (CD) garante que todo código mesclado à branch principal passe por validações rigorosas antes do deploy.\n\n### Estrutura de um Workflow de Sucesso\n\n1. **Lint & Formatting**: Execução de `eslint` e `prettier` para consistência de código.\n2. **Type Checking**: Validação com `tsc --noEmit` para prevenção de bugs de tipagem.\n3. **Automated Testing**: Testes unitários e de integração.\n4. **Build & Deploy**: Compilação de artefatos Docker e publicação em ambiente de produção.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

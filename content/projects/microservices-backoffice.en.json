@@ -1,0 +1,27 @@
+{
+  "id": "microservices-backoffice",
+  "title": "Backoffice Microservices Platform",
+  "slug": "microservices-backoffice",
+  "shortDescription": "Distributed Node.js & TypeScript microservices architecture leveraging RabbitMQ event queues, Redis caching, and deployment on AWS Fargate.",
+  "description": "High-availability system engineered for transaction processing and enterprise operations scaling using event-driven microservices.",
+  "problem": "Scalability bottlenecks and high coupling in a legacy monolithic architecture during peak load spikes.",
+  "solution": "Refactored into decoupled Clean Architecture microservices with RabbitMQ messaging, Redis caching, and Docker on AWS ECS Fargate.",
+  "architecture": "Event-Driven Architecture featuring an API Gateway, RabbitMQ messaging, database-per-service PostgreSQL, and Redis caching.",
+  "technologies": ["Node.js", "TypeScript", "RabbitMQ", "Redis", "Docker", "AWS", "PostgreSQL", "Clean Architecture"],
+  "categories": ["Backend", "Cloud", "DevOps"],
+  "challenges": [
+    "Ensuring eventual consistency across services",
+    "Centralized observability and distributed tracing",
+    "Achieving zero-downtime deployment in cloud"
+  ],
+  "results": [
+    "65% decrease in API latency",
+    "99.99% uptime under high traffic spikes",
+    "Complete decoupling of core operational modules"
+  ],
+  "demoUrl": null,
+  "repositoryUrl": "https://github.com/TonySandro",
+  "isFeatured": true,
+  "status": "Completed",
+  "locale": "en"
+}

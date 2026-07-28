@@ -1,0 +1,27 @@
+{
+  "id": "microservices-backoffice",
+  "title": "Plataforma de Microsserviços Backoffice",
+  "slug": "microservices-backoffice",
+  "shortDescription": "Arquitetura distribuída de microsserviços em Node.js e TypeScript com comunicação assíncrona via RabbitMQ, Redis Cache e deployment em AWS Fargate.",
+  "description": "Sistema de alta disponibilidade desenvolvido para processamento de transações financeiras e gestão operacional em larga escala, utilizando microsserviços desacoplados e mensageria de alta performance.",
+  "problem": "Dificuldade de escalabilidade e alto acoplamento em arquitetura monolítica legado com gargalos em picos de tráfego.",
+  "solution": "Refatoração para microsserviços desacoplados com Clean Architecture, mensageria orientada a eventos com RabbitMQ e conteinerização via Docker e AWS ECS Fargate.",
+  "architecture": "Event-Driven Architecture com API Gateway, RabbitMQ para mensageria, PostgreSQL isolado por serviço e Redis para caching.",
+  "technologies": ["Node.js", "TypeScript", "RabbitMQ", "Redis", "Docker", "AWS", "PostgreSQL", "Clean Architecture"],
+  "categories": ["Backend", "Cloud", "DevOps"],
+  "challenges": [
+    "Garantia de consistência eventual entre microsserviços",
+    "Observabilidade centralizada com rastreamento distribuído",
+    "Zero downtime deployment em ambiente cloud"
+  ],
+  "results": [
+    "Redução de 65% na latência das requisições",
+    "Disponibilidade de 99.99% sob picos de tráfego",
+    "Desacoplamento total dos módulos operacionais"
+  ],
+  "demoUrl": null,
+  "repositoryUrl": "https://github.com/TonySandro",
+  "isFeatured": true,
+  "status": "Concluído",
+  "locale": "pt"
+}

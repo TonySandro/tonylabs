@@ -1,0 +1,13 @@
+{
+  "slug": "aws-para-backend",
+  "title": "Arquitetura Cloud em AWS para Aplicações Backend de Alta Disponibilidade",
+  "description": "Como estruturar recursos AWS como ECS Fargate, RDS PostgreSQL, ElastiCache e S3 para aplicações Node.js em produção.",
+  "cluster": "cloud",
+  "publishedAt": "2026-07-01",
+  "author": "Tony Sandro",
+  "readingTime": "9 min",
+  "keywords": ["AWS", "Cloud", "ECS Fargate", "RDS PostgreSQL", "ElastiCache", "Backend"],
+  "content": "A nuvem AWS oferece uma infraestrutura robusta para aplicações backend que exigem alta disponibilidade e escalabilidade automática.\n\n### Serviços Essenciais AWS para Backend\n\n- **ECS Fargate**: Execução de containers Docker sem gerenciamento de servidores EC2.\n- **Amazon RDS PostgreSQL**: Banco de dados relacional resiliente com replicação Multi-AZ.\n- **ElastiCache Redis**: Cache em memória para redução de latência de leitura.\n- **AWS Secrets Manager**: Armazenamento seguro de credenciais e chaves API.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "clean-architecture-nodejs",
+  "title": "Clean Architecture with Node.js & TypeScript: Practical Guide for Scalable Systems",
+  "description": "Learn how to apply Clean Architecture in Node.js with TypeScript to build decoupled, testable, and enterprise-scalable systems.",
+  "cluster": "backend",
+  "publishedAt": "2026-06-15",
+  "author": "Tony Sandro",
+  "readingTime": "8 min",
+  "keywords": ["Clean Architecture", "Node.js", "TypeScript", "Backend", "Software Architecture", "SOLID"],
+  "content": "Clean Architecture, designed by Robert C. Martin (Uncle Bob), aims to decouple business logic from web frameworks, databases, and infrastructure details.\n\n### Core Principles\n\n1. **Framework Independence**: The architecture does not rely on external libraries.\n2. **Testability**: Business rules can be tested without databases, web servers, or external services.\n3. **UI Independence**: UI can change easily without affecting core business logic.\n4. **Database Independence**: Swapping PostgreSQL for MongoDB or DynamoDB does not alter domain entities.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

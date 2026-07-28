@@ -22,14 +22,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const profile = await getProfile(locale);
-  const isPt = locale === 'pt';
 
-  const title = isPt ? 'Sobre Tony Sandro' : 'About Tony Sandro';
-  const description = profile?.headline ??
-    (isPt
-      ? 'Engenheiro de Software e SaaS Builder com foco em arquiteturas escaláveis e produtos de alto impacto.'
-      : 'Software Engineer and SaaS Builder focused on scalable architectures and high-impact products.');
+  const title = 'Sobre Tony Sandro | Software Engineer';
+  const description =
+    'Conheça a trajetória profissional, experiências e especializações em arquitetura de software, cloud e desenvolvimento SaaS.';
   const canonical = getLocalizedUrl(locale, '/sobre');
 
   return {
@@ -43,13 +39,12 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${title} | Tony Sandro`,
+      title,
       description,
       url: canonical,
     },
   };
 }
-
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -108,11 +103,9 @@ export default async function AboutPage({
 
   return (
     <main className="min-h-screen text-white bg-background">
-
       <Section padding="lg" className="border-b border-border/10 pt-20">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
-
             <div className="lg:col-span-2 flex flex-col items-start">
               <span className="text-primary text-xs font-bold tracking-widest uppercase mb-3">
                 {profile.primaryRole.toUpperCase()} // {profile.secondaryRole.toUpperCase()}
@@ -166,7 +159,6 @@ export default async function AboutPage({
                 />
               </div>
             </div>
-
           </div>
         </Container>
       </Section>
@@ -250,7 +242,6 @@ export default async function AboutPage({
           <div className="max-w-3xl mx-auto relative border-l border-border/30 pl-8 ml-4 md:ml-auto">
             {profile.experiences.map((exp, idx) => (
               <div key={`${exp.company}-${idx}`} className="mb-14 relative last:mb-0">
-
                 <div className="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-background border border-primary/50 flex items-center justify-center shadow-[0_0_8px_#00B4D8]">
                   <Briefcase className="w-3.5 h-3.5 text-primary" />
                 </div>
@@ -281,7 +272,6 @@ export default async function AboutPage({
                     ))}
                   </div>
                 )}
-
               </div>
             ))}
           </div>
@@ -328,7 +318,6 @@ export default async function AboutPage({
       <Section padding="lg" className="bg-card/30">
         <Container className="max-w-4xl">
           <div className="bg-gradient-to-r from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
-
             <div className="flex-1 text-center md:text-left z-10">
               <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">
                 {locale === 'pt' ? 'Vamos trabalhar juntos?' : "Let's work together?"}
@@ -345,11 +334,9 @@ export default async function AboutPage({
                 </Link>
               </Button>
             </div>
-
           </div>
         </Container>
       </Section>
-
     </main>
   );
 }

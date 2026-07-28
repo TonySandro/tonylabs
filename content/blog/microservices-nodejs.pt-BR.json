@@ -1,0 +1,13 @@
+{
+  "slug": "microservices-nodejs",
+  "title": "Como Projetar e Implementar Microsserviços Escaláveis com Node.js",
+  "description": "Descubra os padrões fundamentais para projetar microsserviços resilientes e de alta performance utilizando Node.js, RabbitMQ e Redis.",
+  "cluster": "backend",
+  "publishedAt": "2026-06-20",
+  "author": "Tony Sandro",
+  "readingTime": "10 min",
+  "keywords": ["Microsserviços", "Node.js", "RabbitMQ", "Redis", "Distributed Systems", "Backend"],
+  "content": "Projetar microsserviços exige planejamento cuidadoso sobre desacoplamento, mensageria e estratégias de persistência de dados.\n\n### Padrões Chave para Microsserviços\n\n1. **Event-Driven Architecture**: Comunicação assíncrona entre serviços através de filas como RabbitMQ ou Apache Kafka.\n2. **Database per Service**: Cada microsserviço possui seu próprio banco de dados isolado para evitar dependências diretas de schema.\n3. **API Gateway Pattern**: Ponto único de entrada para clientes, tratando autenticação, rate-limiting e roteamento.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia"]
+}

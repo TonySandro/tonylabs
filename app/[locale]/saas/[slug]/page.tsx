@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getSaaSProductBySlug, getSaaSProducts } from '../../../../lib/content';
+import { getArticles } from '../../../../lib/blog';
 import { Container } from '../../../../components/ui/container';
 import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
@@ -8,6 +9,8 @@ import { Link } from '../../../../i18n/routing';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldAlert, Sparkles, Target, Zap } from 'lucide-react';
 import { getLocalizedUrl } from '../../../../lib/site-url';
 import { notFound } from 'next/navigation';
+import { getSoftwareApplicationSchema, getBreadcrumbSchema } from '../../../../lib/json-ld';
+import { RelatedContent } from '../../../../components/seo/RelatedContent';
 
 export async function generateMetadata({
   params,
@@ -21,9 +24,10 @@ export async function generateMetadata({
 
   const href = { pathname: '/saas/[slug]' as const, params: { slug } };
   const canonical = getLocalizedUrl(locale, href);
+  const title = `${product.name} | Solução SaaS | TONYLABS`;
 
   return {
-    title: product.name,
+    title,
     description: product.shortDescription,
     alternates: {
       canonical,
@@ -33,13 +37,12 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${product.name} | Tony Sandro`,
+      title,
       description: product.shortDescription,
       url: canonical,
     },
   };
 }
-
 
 export async function generateStaticParams() {
   const locales = ['en', 'pt'];
@@ -70,9 +73,31 @@ export default async function SaaSProductDetailPage({
   if (!product) notFound();
 
   const isActive = product.status.toLowerCase() === 'active';
+  const allArticles = await getArticles(locale);
+  const relatedArticles = allArticles.filter(a => a.relatedSaas?.includes(product.slug));
+
+  const softwareSchema = getSoftwareApplicationSchema(product);
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: 'Home', url: `/${locale}` },
+    { name: 'SaaS', url: `/${locale}/saas` },
+    { name: product.name, url: `/${locale}/saas/${product.slug}` },
+  ]);
 
   return (
     <main className="min-h-screen text-white bg-background pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(softwareSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
+
       <Section padding="sm" className="border-b border-border/10 pb-8 bg-card/10">
         <Container>
           <Link
@@ -105,7 +130,7 @@ export default async function SaaSProductDetailPage({
         </Container>
       </Section>
 
-      <Section padding="lg" className="pb-24">
+      <Section padding="lg" className="pb-16">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2 flex flex-col gap-10">
@@ -217,6 +242,8 @@ export default async function SaaSProductDetailPage({
               </div>
             </div>
           </div>
+
+          <RelatedContent locale={locale} articles={relatedArticles} />
         </Container>
       </Section>
 

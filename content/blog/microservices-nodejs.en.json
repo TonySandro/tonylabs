@@ -1,0 +1,13 @@
+{
+  "slug": "microservices-nodejs",
+  "title": "Designing & Implementing Scalable Microservices with Node.js",
+  "description": "Discover essential architectural patterns to build resilient, high-performance Node.js microservices using RabbitMQ, Redis, and API Gateways.",
+  "cluster": "backend",
+  "publishedAt": "2026-06-20",
+  "author": "Tony Sandro",
+  "readingTime": "10 min",
+  "keywords": ["Microservices", "Node.js", "RabbitMQ", "Redis", "Distributed Systems", "Backend"],
+  "content": "Designing microservices requires strategic decisions around decoupling, messaging protocols, and data storage boundaries.\n\n### Key Microservice Patterns\n\n1. **Event-Driven Architecture**: Asynchronous inter-service communication using RabbitMQ or Kafka.\n2. **Database per Service**: Enforcing strict schema boundaries per service to avoid data coupling.\n3. **API Gateway Pattern**: Central entry point managing auth, rate limiting, and request routing.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia"]
+}

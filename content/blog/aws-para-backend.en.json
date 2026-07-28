@@ -1,0 +1,13 @@
+{
+  "slug": "aws-para-backend",
+  "title": "AWS Cloud Architecture for High-Availability Backend Applications",
+  "description": "How to structure AWS resources like ECS Fargate, RDS PostgreSQL, ElastiCache, and S3 for production Node.js applications.",
+  "cluster": "cloud",
+  "publishedAt": "2026-07-01",
+  "author": "Tony Sandro",
+  "readingTime": "9 min",
+  "keywords": ["AWS", "Cloud", "ECS Fargate", "RDS PostgreSQL", "ElastiCache", "Backend"],
+  "content": "Amazon Web Services (AWS) provides powerful infrastructure primitives for backend applications needing high availability and automatic scaling.\n\n### Core AWS Backend Stack\n\n- **ECS Fargate**: Serverless container execution for Node.js microservices.\n- **Amazon RDS PostgreSQL**: Managed relational database with Multi-AZ failover.\n- **ElastiCache Redis**: In-memory caching layer for ultra-fast response times.\n- **AWS Secrets Manager**: Secure management of API keys and database credentials.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

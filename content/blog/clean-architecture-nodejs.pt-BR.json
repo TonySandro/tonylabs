@@ -1,0 +1,13 @@
+{
+  "slug": "clean-architecture-nodejs",
+  "title": "Clean Architecture com Node.js e TypeScript: Guia Prático para Sistemas Escaláveis",
+  "description": "Aprenda como aplicar Clean Architecture no Node.js com TypeScript para criar aplicações desacopladas, testáveis e preparadas para escalabilidade.",
+  "cluster": "backend",
+  "publishedAt": "2026-06-15",
+  "author": "Tony Sandro",
+  "readingTime": "8 min",
+  "keywords": ["Clean Architecture", "Node.js", "TypeScript", "Backend", "Arquitetura de Software", "SOLID"],
+  "content": "A Clean Architecture (Arquitetura Limpa), concebida por Robert C. Martin (Uncle Bob), é um padrão arquitetural que visa desacoplar regras de negócio de frameworks, bancos de dados e detalhes de infraestrutura.\n\n### Princípios Fundamentais\n\n1. **Independência de Frameworks**: A arquitetura não depende de bibliotecas de terceiros.\n2. **Testabilidade**: As regras de negócio podem ser testadas sem banco de dados, servidor web ou qualquer outro elemento externo.\n3. **Independência de Interface de Usuário**: A UI pode mudar facilmente sem alterar as regras de negócio.\n4. **Independência de Banco de Dados**: A troca de PostgreSQL para MongoDB ou DynamoDB não impacta as entidades da aplicação.\n\n### Camadas da Clean Architecture no Node.js\n\n- **Entities (Domain)**: Representam os objetos de negócio e regras corporativas.\n- **Use Cases (Application)**: Contêm as regras de negócio específicas da aplicação.\n- **Interface Adapters (Controllers/Presenters/Gateways)**: Convertem dados do formato mais conveniente para use cases e entidades.\n- **Frameworks & Drivers (Infrastructure)**: Onde residem os bancos de dados, frameworks web (Express, Fastify, NestJS) e serviços externos.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

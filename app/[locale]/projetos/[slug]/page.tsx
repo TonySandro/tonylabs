@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getProjectBySlug, getProjects } from '../../../../lib/content';
+import { getArticles } from '../../../../lib/blog';
 import { Container } from '../../../../components/ui/container';
 import { Section } from '../../../../components/ui/section';
 import { Button } from '../../../../components/ui/button';
@@ -8,6 +9,8 @@ import { Link } from '../../../../i18n/routing';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { getLocalizedUrl } from '../../../../lib/site-url';
 import { notFound } from 'next/navigation';
+import { getBreadcrumbSchema } from '../../../../lib/json-ld';
+import { RelatedContent } from '../../../../components/seo/RelatedContent';
 
 export async function generateMetadata({
   params,
@@ -21,9 +24,10 @@ export async function generateMetadata({
 
   const href = { pathname: '/projetos/[slug]' as const, params: { slug } };
   const canonical = getLocalizedUrl(locale, href);
+  const title = `${project.title} | Projeto Técnico | TONYLABS`;
 
   return {
-    title: project.title,
+    title,
     description: project.shortDescription,
     alternates: {
       canonical,
@@ -33,14 +37,13 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: `${project.title} | Tony Sandro`,
+      title,
       description: project.shortDescription,
       url: canonical,
     },
     keywords: project.technologies,
   };
 }
-
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -77,12 +80,29 @@ export default async function ProjectDetailPage({
 
   if (!project) notFound();
 
+  const allArticles = await getArticles(locale);
+  const relatedArticles = allArticles.filter(a =>
+    a.relatedProjects?.includes(project.slug) ||
+    a.keywords.some(k => project.technologies.includes(k))
+  );
+
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: 'Home', url: `/${locale}` },
+    { name: 'Projetos', url: `/${locale}/projetos` },
+    { name: project.title, url: `/${locale}/projetos/${project.slug}` },
+  ]);
+
   return (
     <main className="min-h-screen text-white bg-background pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
 
       <Section padding="sm" className="border-b border-border/10 pb-8 bg-card/10">
         <Container>
-
           <Link
             href="/projetos"
             className="inline-flex items-center text-xs font-mono text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -112,16 +132,13 @@ export default async function ProjectDetailPage({
           <p className="text-muted-foreground text-md max-w-3xl leading-relaxed">
             {project.shortDescription}
           </p>
-
         </Container>
       </Section>
 
-      <Section padding="lg" className="pb-24">
+      <Section padding="lg" className="pb-16">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-
             <div className="lg:col-span-2 flex flex-col gap-10">
-
               <div>
                 <p className="text-muted-foreground text-md leading-relaxed text-justify font-light">
                   {project.description}
@@ -188,13 +205,10 @@ export default async function ProjectDetailPage({
                   </ul>
                 </div>
               )}
-
             </div>
 
-            {/* Right Sidebar Column (Meta Card) */}
+            {/* Right Sidebar Column */}
             <div className="flex flex-col gap-8">
-
-              {/* Meta Card Box */}
               <div className="bg-card border border-border/20 rounded-2xl p-6 shadow-xl relative overflow-hidden lg:sticky lg:top-24">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-bl-full pointer-events-none" />
 
@@ -213,7 +227,6 @@ export default async function ProjectDetailPage({
                   </div>
                 </div>
 
-                {/* Tech Stack List */}
                 <div className="mb-8">
                   <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest block mb-4">
                     {t('techStack')}
@@ -230,7 +243,6 @@ export default async function ProjectDetailPage({
                   </div>
                 </div>
 
-                {/* Direct Repository / Demo Actions */}
                 <div className="flex flex-col gap-3">
                   {project.repositoryUrl && (
                     <Button asChild variant="outline" className="w-full text-xs hover:bg-primary hover:text-black transition-colors">
@@ -249,20 +261,17 @@ export default async function ProjectDetailPage({
                     </Button>
                   )}
                 </div>
-
               </div>
-
             </div>
-
           </div>
+
+          <RelatedContent locale={locale} articles={relatedArticles} />
         </Container>
       </Section>
 
-      {/* Bottom CTA Section */}
       <Section padding="lg" className="bg-card/20 border-t border-border/10">
         <Container className="max-w-4xl">
           <div className="bg-gradient-to-r from-primary/10 via-card to-background border border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
-
             <div className="flex-1 text-center md:text-left z-10">
               <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">
                 {t('ctaTitle')}
@@ -271,7 +280,6 @@ export default async function ProjectDetailPage({
                 {t('ctaText')}
               </p>
             </div>
-
             <div className="z-10">
               <Button asChild size="lg" className="shadow-lg shadow-primary/20 whitespace-nowrap">
                 <Link href="/contato">
@@ -279,11 +287,9 @@ export default async function ProjectDetailPage({
                 </Link>
               </Button>
             </div>
-
           </div>
         </Container>
       </Section>
-
     </main>
   );
 }

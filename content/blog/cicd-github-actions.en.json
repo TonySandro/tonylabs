@@ -1,0 +1,13 @@
+{
+  "slug": "cicd-github-actions",
+  "title": "Automated CI/CD Pipelines using GitHub Actions for TypeScript Applications",
+  "description": "Automate linting, static analysis, unit testing, and production deployments with efficient GitHub Actions workflows.",
+  "cluster": "devops",
+  "publishedAt": "2026-07-10",
+  "author": "Tony Sandro",
+  "readingTime": "7 min",
+  "keywords": ["CI/CD", "GitHub Actions", "DevOps", "TypeScript", "Node.js", "Automation"],
+  "content": "Continuous Integration and Continuous Delivery (CI/CD) pipelines ensure every pull request undergoes strict automated checks before entering production.\n\n### Essential Workflow Stages\n\n1. **Linting & Code Style**: Enforcing ESLint and Prettier standards.\n2. **Type Checking**: Validating types using `tsc --noEmit`.\n3. **Unit & Integration Tests**: Automated execution of test suites.\n4. **Build & Automated Deploy**: Packaging container images and deploying to cloud infrastructure.",
+  "relatedProjects": ["microservices-backoffice"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+}

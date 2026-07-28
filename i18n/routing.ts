@@ -53,6 +53,50 @@ export const routing = defineRouting({
     '/termos': {
       en: '/terms',
       pt: '/termos'
+    },
+    '/blog': {
+      en: '/blog',
+      pt: '/blog'
+    },
+    '/blog/[slug]': {
+      en: '/blog/[slug]',
+      pt: '/blog/[slug]'
+    },
+    '/nodejs-developer': {
+      en: '/nodejs-developer',
+      pt: '/nodejs-developer'
+    },
+    '/software-engineer-nodejs': {
+      en: '/software-engineer-nodejs',
+      pt: '/software-engineer-nodejs'
+    },
+    '/microservices-specialist': {
+      en: '/microservices-specialist',
+      pt: '/microservices-specialist'
+    },
+    '/aws-backend-engineer': {
+      en: '/aws-backend-engineer',
+      pt: '/aws-backend-engineer'
+    },
+    '/typescript-developer': {
+      en: '/typescript-developer',
+      pt: '/typescript-developer'
+    },
+    '/backend-engineer-brazil': {
+      en: '/backend-engineer-brazil',
+      pt: '/backend-engineer-brazil'
+    },
+    '/hire-nodejs-developer': {
+      en: '/hire-nodejs-developer',
+      pt: '/hire-nodejs-developer'
+    },
+    '/hire-backend-engineer': {
+      en: '/hire-backend-engineer',
+      pt: '/hire-backend-engineer'
+    },
+    '/hire-software-engineer': {
+      en: '/hire-software-engineer',
+      pt: '/hire-software-engineer'
     }
   }
 });
