@@ -8,6 +8,6 @@
   "readingTime": "9 min",
   "keywords": ["AI", "SaaS", "LLMs", "Autonomous Agents", "AI Engineering", "TypeScript"],
   "content": "Integrating Generative Artificial Intelligence into SaaS applications converts passive software into proactive, intelligent user assistants.\n\n### AI-First SaaS Architecture Patterns\n\n- **Retrieval-Augmented Generation (RAG)**: Augmenting prompts with real-time application database context.\n- **Tool-Calling Autonomous Agents**: AI agents executing API endpoints and background workflows.\n- **Semantic Caching**: Lowering API costs and latency by caching embedding query results.",
-  "relatedProjects": ["microservices-backoffice"],
-  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+  "relatedProjects": ["microservices-backoffice", "afilivideos-pro"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica", "afilivideos-pro"]
 }

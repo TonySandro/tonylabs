@@ -1,0 +1,54 @@
+{
+  "id": "afilivideos-pro",
+  "name": "AfiliVideos Pro",
+  "slug": "afilivideos-pro",
+  "shortDescription": "Extensão para navegadores Chromium que potencializa vendas de afiliados na Shopee Brasil com inteligência de comissões, gerador de links e mineração.",
+  "description": "O AfiliVideos Pro é uma extensão comercial completa para afiliados da Shopee Brasil, compatível com Google Chrome, Microsoft Edge, Brave e Opera. A ferramenta injeta inteligência de comissões reais (comissão padrão Shopee + comissão extra do vendedor), gerador de links curtos de afiliado com SubIDs de rastreamento com 1 clique, alternância instantânea entre canais (Redes Sociais, Shopee Vídeos e Lives), mineração de produtos de alta conversão, gerador de copies persuasivas e download de criativos em vídeo sem marca d'água. Toda a operação conta com licenciamento seguro em nuvem, controle de dispositivos e integração de pagamentos recorrentes via Kiwify.",
+  "problem": "Afiliados da Shopee perdem horas diariamente calculando comissões manualmente com taxas variáveis por canal, garimpando produtos que realmente vendem e gerando links de rastreamento um a um no portal de afiliados.",
+  "targetAudience": [
+    "Afiliados profissionais da Shopee Brasil",
+    "Criadores de conteúdo e canais de achadinhos",
+    "Gestores de tráfego pago e afiliados de alta escala",
+    "Criadores do Shopee Vídeos, TikTok e Reels"
+  ],
+  "benefits": [
+    "Visualização imediata de comissões em R$ e % direto na Shopee",
+    "Geração de links oficiais de afiliado encurtados em 1 clique",
+    "Cálculo automático somando taxa base e comissões extras de vendedores",
+    "Mineração ágil de produtos de alta conversão e maior margem",
+    "Downloader integrado de vídeos promocionais em alta resolução",
+    "Licenciamento em nuvem seguro com até 2 dispositivos simultâneos"
+  ],
+  "features": [
+    {
+      "title": "Widget Flutuante na Página do Produto",
+      "description": "Exibe em tempo real a comissão total, taxa base Shopee, bônus extra do vendedor e tempo de anúncio."
+    },
+    {
+      "title": "Badges de Comissão nas Buscas e Vitrines",
+      "description": "Injeta etiquetas visuais com o valor exato a faturar diretamente nos cards de busca e recomendações."
+    },
+    {
+      "title": "Gerador de Links Curtos com SubIDs",
+      "description": "Gera links oficiais s.shopee.com.br com parâmetros de rastreamento personalizados com apenas 1 clique."
+    },
+    {
+      "title": "Seletor de Canais de Divulgação",
+      "description": "Alternância instantânea entre Redes Sociais (3%), Shopee Vídeos (1,5%) e Shopee Lives (5%)."
+    },
+    {
+      "title": "Gerador de Copies & Mineração",
+      "description": "Cria copies prontas para WhatsApp, Telegram e Instagram, além de filtros para produtos quentes."
+    },
+    {
+      "title": "Downloader de Criativos em Vídeo",
+      "description": "Download direto de vídeos promocionais dos produtos para reaproveitamento em criativos de alta conversão."
+    }
+  ],
+  "officialUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "ctaLabel": "Conhecer AfiliVideos Pro",
+  "ctaUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": true
+}

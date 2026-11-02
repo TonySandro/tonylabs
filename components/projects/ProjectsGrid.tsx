@@ -38,7 +38,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
 
   const getIconForProject = (slug: string) => {
     if (slug.includes('gateway')) return <Server className="w-5 h-5 text-primary" />;
-    if (slug.includes('operator')) return <Layers className="w-5 h-5 text-primary" />;
+    if (slug.includes('operator') || slug.includes('afili') || slug.includes('extension')) return <Layers className="w-5 h-5 text-primary" />;
     return <Terminal className="w-5 h-5 text-primary" />;
   };
 

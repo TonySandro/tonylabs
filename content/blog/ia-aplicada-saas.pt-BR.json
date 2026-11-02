@@ -8,6 +8,6 @@
   "readingTime": "9 min",
   "keywords": ["IA", "SaaS", "LLMs", "Agentes Autônomos", "AI Engineering", "TypeScript"],
   "content": "A integração de Inteligência Artificial Generativa em produtos SaaS transforma a experiência do usuário de reativa para proativa e produtiva.\n\n### Arquitetura de Aplicações Orientadas a IA\n\n- **RAG (Retrieval-Augmented Generation)**: Enriquecimento de prompts com contexto de bases de dados do usuário.\n- **Agentes com Calling de Ferramentas**: Agentes que executam chamadas de API e manipulam dados em background.\n- **Cache Semântico**: Redução de custos e latência reutilizando respostas de queries similares.",
-  "relatedProjects": ["microservices-backoffice"],
-  "relatedSaas": ["npp-avalia", "sai-pensa-fica"]
+  "relatedProjects": ["microservices-backoffice", "afilivideos-pro"],
+  "relatedSaas": ["npp-avalia", "sai-pensa-fica", "afilivideos-pro"]
 }

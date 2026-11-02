@@ -1,0 +1,45 @@
+{
+  "id": "afilivideos-pro",
+  "title": "AfiliVideos Pro - Chromium Extension & API Gateway",
+  "slug": "afilivideos-pro",
+  "shortDescription": "Chromium Manifest V3 extension architecture featuring a Node.js/TypeScript API Gateway on Railway, Neon Serverless Postgres, Kiwify webhooks, and JWT licensing.",
+  "description": "End-to-end engineering of a high-performance commercial Chromium extension for Shopee affiliates paired with a secure cloud backend. The architecture completely decouples business logic from client code through a Node.js API Gateway, eliminating sensitive database credentials in the browser, enforcing rate limiting and Zod schemas, handling idempotent payment webhooks, and providing JWT-based license verification with offline grace periods.",
+  "problem": "Traditional browser extensions frequently suffer from security vulnerabilities (hardcoded database credentials in client bundles), CORS restrictions when calling external APIs, and high friction in offline/online license enforcement without slowing down host web pages.",
+  "solution": "Engineered an API Gateway in Node.js and TypeScript on Railway backed by Neon Serverless PostgreSQL with Drizzle ORM. Client communication is secured through cryptographic signatures and lightweight JWT tokens with a 48-hour offline grace period. Monetization is handled through idempotent Kiwify webhooks, while the Manifest V3 extension leverages declarativeNetRequest for robust and compliant network handling.",
+  "architecture": "Chromium Extension Manifest V3 (Content Scripts + Service Worker + Popup) communicating with a Node.js/TypeScript API Gateway on Railway, Neon Serverless PostgreSQL (Drizzle ORM), Kiwify Webhook Engine, and Vitest test suite.",
+  "technologies": [
+    "TypeScript",
+    "Node.js",
+    "Chrome Extension MV3",
+    "PostgreSQL",
+    "Neon",
+    "Railway",
+    "Drizzle ORM",
+    "Zod",
+    "Vitest",
+    "JWT",
+    "Docker"
+  ],
+  "categories": [
+    "Backend",
+    "DevOps",
+    "Web Extension"
+  ],
+  "challenges": [
+    "Complete isolation of database credentials and zero client-side SQL execution",
+    "Multi-device license enforcement (max 2 machines) paired with 48h offline grace period",
+    "Idempotent webhook transaction processing and audit logging under payment spikes",
+    "Non-intrusive DOM injection preserving host website layout and frame rate"
+  ],
+  "results": [
+    "47/47 automated tests passing with 100% test coverage in Vitest",
+    "Sub-35ms API Gateway latency deployed on Railway",
+    "Sub-second license provisioning upon Kiwify webhook delivery",
+    "Full compliance with Chrome Web Store Manifest V3 store policies"
+  ],
+  "demoUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "repositoryUrl": null,
+  "isFeatured": true,
+  "status": "Production",
+  "locale": "en"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "afilivideos-pro",
+  "name": "AfiliVideos Pro",
+  "slug": "afilivideos-pro",
+  "shortDescription": "Chromium browser extension boosting Shopee Brazil affiliate sales with real-time commission metrics, instant link generation, and product mining.",
+  "description": "AfiliVideos Pro is a comprehensive commercial extension for Shopee Brazil affiliates, fully compatible with Google Chrome, Microsoft Edge, Brave, and Opera. It delivers real-time commission intelligence (Shopee base rate + extra seller bonuses), one-click short affiliate link generation with custom SubIDs, channel switching (Social Networks, Shopee Video, and Lives), high-converting product mining, automated copy generation, and high-definition product video downloading. Backed by cloud-based licensing, multi-device management, and automated Kiwify recurring billing.",
+  "problem": "Shopee affiliates spend hours every day manually calculating variable commission rates across channels, prospecting profitable items, and creating tracking links individually in the affiliate dashboard.",
+  "targetAudience": [
+    "Professional Shopee Brazil Affiliates",
+    "Deal curation channels & Content Creators",
+    "Paid Traffic Managers and E-commerce Media Buyers",
+    "Shopee Video, TikTok, and Instagram Reels Creators"
+  ],
+  "benefits": [
+    "Real-time commission preview in R$ and % directly on Shopee product pages",
+    "One-click generation of official short affiliate links",
+    "Automatic calculation factoring in seller bonuses and channel fees",
+    "Fast discovery and filtering of high-margin, high-converting products",
+    "Direct high-resolution marketing video downloads without watermarks",
+    "Secure cloud licensing supporting up to 2 active devices simultaneously"
+  ],
+  "features": [
+    {
+      "title": "Floating In-Page Product Widget",
+      "description": "Displays total commission earnings, Shopee base rate, extra seller bonuses, and listing age in real time."
+    },
+    {
+      "title": "Search & Catalog Commission Badges",
+      "description": "Injects commission badges directly onto product cards across Shopee search results and catalog pages."
+    },
+    {
+      "title": "Short Link Generator with SubIDs",
+      "description": "Generates official s.shopee.com.br short URLs with custom tracking parameters with a single click."
+    },
+    {
+      "title": "Official Channel Switcher",
+      "description": "Instantly switch calculations between Social Media (3%), Shopee Video (1.5%), and Live Streams (5%)."
+    },
+    {
+      "title": "Copywriting Generator & Deal Miner",
+      "description": "Builds ready-to-share promotional texts for WhatsApp and Telegram while filtering top trending deals."
+    },
+    {
+      "title": "Creative Video Downloader",
+      "description": "Directly downloads product marketing videos for repurposing into high-converting video creative campaigns."
+    }
+  ],
+  "officialUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "ctaLabel": "Discover AfiliVideos Pro",
+  "ctaUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "repositoryUrl": null,
+  "status": "active",
+  "isFeatured": true
+}

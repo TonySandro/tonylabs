@@ -1,0 +1,45 @@
+{
+  "id": "afilivideos-pro",
+  "title": "AfiliVideos Pro - Extensão Chromium & API Gateway",
+  "slug": "afilivideos-pro",
+  "shortDescription": "Extensão para navegadores Chromium (Manifest V3) integrada a API Gateway Node.js/TypeScript na Railway, Neon Serverless Postgres, webhooks Kiwify e autenticação JWT.",
+  "description": "Desenvolvimento completo de uma extensão Chromium comercial de alta performance para afiliados da Shopee Brasil, acompanhada de infraestrutura backend serverless. A arquitetura desacopla a lógica crítica de negócios do navegador por meio de um API Gateway seguro, eliminando credenciais de banco de dados no client, implementando rate limiting, validação estrita com Zod, integração de webhooks de pagamento com idempotência e autenticação descentralizada via JWT com suporte offline.",
+  "problem": "Extensões de navegador tradicionais frequentemente sofrem com vulnerabilidades de segurança (exposição de tokens e SQL no bundle client), bloqueios severos de CORS ao consumir APIs de terceiros e complexidade para validar licenças de usuários com tolerância a falhas de rede sem degradar o tempo de carregamento da página de e-commerce.",
+  "solution": "Desenvolvimento de um backend proxy API Gateway em Node.js e TypeScript hospedado na Railway, conectado a um banco Neon Postgres serverless via Drizzle ORM. A extensão utiliza regras declarativas de rede (declarativeNetRequest) no Manifest V3, rate limiter em memória, validação estrita com Zod, processamento idempotente de webhooks Kiwify e tokens JWT de curta duração com grace period de 48h offline.",
+  "architecture": "Chromium Extension Manifest V3 (Content Scripts + Service Worker + Popup) comunicando-se com API Gateway (Node.js/TypeScript) na Railway, Neon Serverless PostgreSQL (Drizzle ORM), Kiwify Webhook Engine e suíte de testes automatizados Vitest.",
+  "technologies": [
+    "TypeScript",
+    "Node.js",
+    "Chrome Extension MV3",
+    "PostgreSQL",
+    "Neon",
+    "Railway",
+    "Drizzle ORM",
+    "Zod",
+    "Vitest",
+    "JWT",
+    "Docker"
+  ],
+  "categories": [
+    "Backend",
+    "DevOps",
+    "Extensão Web"
+  ],
+  "challenges": [
+    "Isolamento total de credenciais e eliminação de chamadas diretas ao banco no bundle do navegador",
+    "Gerenciamento de licenças com limite de até 2 dispositivos simultâneos e tolerância offline de 48h",
+    "Garantia de idempotência e auditoria de webhooks de pagamento Kiwify sob picos de transações",
+    "Injeção não-intrusiva no DOM preservando a estabilidade e performance de renderização da Shopee"
+  ],
+  "results": [
+    "47/47 testes automatizados com 100% de aprovação no Vitest",
+    "Latência média do API Gateway inferior a 35ms em produção na Railway",
+    "Processamento e liberação instantânea de licença em menos de 1 segundo pós-pagamento",
+    "Conformidade total com as diretrizes do Manifest V3 e políticas da Google Chrome Web Store"
+  ],
+  "demoUrl": "https://chromewebstore.google.com/detail/afilivideos-comiss%C3%B5es-lin/bodfikaconnkhgjmiijnbaodfpgfcemj",
+  "repositoryUrl": null,
+  "isFeatured": true,
+  "status": "Produção",
+  "locale": "pt"
+}
